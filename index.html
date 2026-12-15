@@ -956,7 +956,6 @@
       <form id="pin-form" class="pin-panel hidden" novalidate>
         <div class="pin-label">
           <span>PIN für <strong id="pin-user-name"></strong></span>
-          <span id="pin-default-hint" style="font-size: 0.77rem; color: var(--text-muted);"></span>
         </div>
         <div class="pin-row">
           <input id="pin-input" class="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••" aria-label="PIN eingeben" />
@@ -972,8 +971,6 @@
         </button>
         <button type="button" id="btn-auth-open-sync" class="btn btn-secondary btn-sm">GitHub-Sync</button>
       </div>
-
-      <p class="auth-hint">Standard-PINs: <strong>Laura = 1111</strong> · <strong>Jan = 2222</strong></p>
     </div>
   </section>
 
@@ -1523,14 +1520,19 @@
         apiBase: 'https://api.github.com'
       };
 
+      const LEGACY_PIN_HASHES = {
+        laura: '15d1ab2d3b0675773819588c642d934ead4b3753e6b211b7c6962cf2ba43ca0e',
+        jan: '0fdbb0313a2ad3a6c63805ab2aa259b258e0e0112b3b8bbbce9695eada347143'
+      };
+
       const USERS = {
         laura: {
-          id: 'laura', name: 'Laura', initial: 'L', defaultPin: '1111',
-          defaultHash: '15d1ab2d3b0675773819588c642d934ead4b3753e6b211b7c6962cf2ba43ca0e'
+          id: 'laura', name: 'Laura', initial: 'L',
+          defaultHash: '67a1f0358557a5d01125a326cbda026b70ec56b0e1805919d283049fe2900b16'
         },
         jan: {
-          id: 'jan', name: 'Jan', initial: 'J', defaultPin: '2222',
-          defaultHash: '0fdbb0313a2ad3a6c63805ab2aa259b258e0e0112b3b8bbbce9695eada347143'
+          id: 'jan', name: 'Jan', initial: 'J',
+          defaultHash: 'd810bee5782b4853f0b8d6327ffc7ab7bfd389a6900b8e4a92c60f2ed2982383'
         }
       };
 
@@ -1854,8 +1856,12 @@
         if (Array.isArray(rawList)) state.movies = rawList.map(normalizeMovie).filter(Boolean);
         if (Array.isArray(payload.videos)) state.videos = payload.videos.map(normalizeVideo).filter(Boolean);
         if (payload.pinHashes && typeof payload.pinHashes === 'object') {
-          if (typeof payload.pinHashes.laura === 'string' && payload.pinHashes.laura.length === 64) state.pinHashes.laura = payload.pinHashes.laura;
-          if (typeof payload.pinHashes.jan === 'string' && payload.pinHashes.jan.length === 64) state.pinHashes.jan = payload.pinHashes.jan;
+          if (typeof payload.pinHashes.laura === 'string' && payload.pinHashes.laura.length === 64) {
+            state.pinHashes.laura = payload.pinHashes.laura === LEGACY_PIN_HASHES.laura ? USERS.laura.defaultHash : payload.pinHashes.laura;
+          }
+          if (typeof payload.pinHashes.jan === 'string' && payload.pinHashes.jan.length === 64) {
+            state.pinHashes.jan = payload.pinHashes.jan === LEGACY_PIN_HASHES.jan ? USERS.jan.defaultHash : payload.pinHashes.jan;
+          }
         }
         if (Array.isArray(payload.customGenres)) {
           state.customGenres = [...new Set(payload.customGenres.map((g) => String(g).trim()).filter(Boolean))];
@@ -2132,7 +2138,7 @@
         authScreen: $('auth-screen'), appShell: $('app-shell'),
         chooseLaura: $('choose-laura'), chooseJan: $('choose-jan'),
         authCountLaura: $('auth-count-laura'), authCountJan: $('auth-count-jan'),
-        pinForm: $('pin-form'), pinUserName: $('pin-user-name'), pinDefaultHint: $('pin-default-hint'),
+        pinForm: $('pin-form'), pinUserName: $('pin-user-name'),
         pinInput: $('pin-input'), pinError: $('pin-error'),
         authSyncPill: $('auth-sync-pill'), authSyncText: $('auth-sync-text'), btnAuthOpenSync: $('btn-auth-open-sync'),
 
@@ -2465,7 +2471,6 @@
         els.chooseJan.classList.toggle('selected', uid === 'jan');
         const u = USERS[uid];
         els.pinUserName.textContent = u.name;
-        els.pinDefaultHint.textContent = state.pinHashes[uid] === u.defaultHash ? `Standard: ${u.defaultPin}` : 'Eigene PIN';
         els.pinError.textContent = '';
         els.pinInput.value = '';
         els.pinForm.classList.remove('hidden');
