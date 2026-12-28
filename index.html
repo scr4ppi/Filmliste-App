@@ -903,6 +903,114 @@
     }
     .share-box p { margin: 4px 0 8px; color: var(--text-secondary); }
 
+    /* ================= SERIES / COLLECTIONS & SYNC VAULT ================= */
+    .vault-box {
+      padding: 11px 13px; border-radius: var(--radius-sm);
+      background: var(--amber-soft); border: 1px solid var(--amber-border);
+      font-size: 0.82rem; margin-bottom: 12px;
+    }
+    .vault-box.is-ready { background: var(--ok-bg); border-color: var(--ok-border); }
+    .vault-box-title { font-weight: 700; color: var(--text-primary); margin: 0 0 3px; font-size: 0.86rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .vault-box p { margin: 0 0 8px; color: var(--text-secondary); line-height: 1.4; }
+    .vault-row { display: flex; gap: 8px; align-items: center; }
+    .vault-row .text-input { flex: 1; padding: 7px 10px; font-size: 0.86rem; }
+
+    .auth-vault-panel {
+      margin-top: 12px; padding: 11px 12px; border-radius: var(--radius-md);
+      background: var(--amber-soft); border: 1px solid var(--amber-border); text-align: left;
+    }
+    .auth-vault-title { font-size: 0.82rem; font-weight: 700; color: var(--text-primary); margin: 0 0 3px; }
+    .auth-vault-sub { font-size: 0.76rem; color: var(--text-secondary); margin: 0 0 8px; }
+
+    .sync-details { margin-top: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+    .sync-details > summary {
+      cursor: pointer; font-size: 0.81rem; font-weight: 600; color: var(--text-secondary);
+      list-style: none; display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 0; user-select: none;
+    }
+    .sync-details > summary::-webkit-details-marker { display: none; }
+    .sync-details > summary::after { content: '▾'; font-size: 0.8rem; color: var(--text-muted); }
+    .sync-details[open] > summary { margin-bottom: 10px; color: var(--text-primary); }
+    .sync-details[open] > summary::after { content: '▴'; }
+
+    .series-pill {
+      display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; width: fit-content; max-width: 100%;
+      padding: 4px 10px; border-radius: 10px;
+      background: var(--amber-soft); border: 1px solid var(--amber-border);
+      color: var(--amber); font-size: 0.75rem; font-weight: 600;
+      text-align: left; transition: all var(--t); cursor: pointer;
+    }
+    .series-pill:hover { filter: brightness(0.97); transform: translateY(-1px); }
+    .series-pill-next { color: var(--text-secondary); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+
+    .series-suggest-pill {
+      display: inline-flex; align-items: center; gap: 5px; width: fit-content; max-width: 100%;
+      padding: 3.5px 9px; border-radius: var(--radius-pill);
+      background: var(--bg-page); border: 1px dashed var(--amber-border);
+      color: var(--amber); font-size: 0.74rem; font-weight: 600;
+      text-align: left; transition: all var(--t); cursor: pointer;
+    }
+    .series-suggest-pill:hover { background: var(--amber-soft); border-style: solid; }
+
+    .modal-wide { max-width: 580px; }
+    .series-preset-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+      padding: 10px; border-radius: var(--radius-md);
+      background: var(--bg-page); border: 1px solid var(--border);
+    }
+    .series-preset-label { width: 100%; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-bottom: 2px; }
+    .series-preset-btn {
+      padding: 5px 10px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text-primary); font-size: 0.79rem; font-weight: 600;
+      transition: all var(--t);
+    }
+    .series-preset-btn:hover { border-color: var(--amber-border); background: var(--amber-soft); }
+    .series-preset-btn.ghibli { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .series-preset-select {
+      padding: 4px 9px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text-secondary); font-size: 0.78rem; font-weight: 500;
+    }
+
+    .series-items-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 5px; flex-wrap: wrap;
+    }
+    .series-items-hint { font-size: 0.73rem; color: var(--text-muted); }
+    .series-items-list {
+      display: flex; flex-direction: column; gap: 5px;
+      max-height: 240px; overflow-y: auto;
+      padding: 7px; border-radius: var(--radius-sm);
+      background: var(--bg-page); border: 1px solid var(--border);
+    }
+    .series-item-row {
+      display: flex; align-items: center; gap: 7px;
+      padding: 6px 8px; border-radius: 6px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .series-item-row.is-active { border-color: var(--ok-border); background: var(--ok-bg); }
+    .series-item-row.is-skipped { opacity: 0.62; }
+    .series-item-idx { font-size: 0.73rem; font-weight: 700; color: var(--text-muted); min-width: 20px; font-variant-numeric: tabular-nums; }
+    .series-item-title { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .series-item-year { font-weight: 400; color: var(--text-muted); font-size: 0.77rem; margin-left: 4px; }
+    .series-status-btn {
+      padding: 3px 8px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); background: var(--bg-page);
+      font-size: 0.73rem; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+    }
+    .series-status-btn[data-st="active"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .series-status-btn[data-st="pending"] { color: var(--text-secondary); }
+    .series-status-btn[data-st="watched"], .series-status-btn[data-st="skipped"] { background: var(--bg-subtle); color: var(--text-muted); text-decoration: line-through; }
+    .series-mini-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 2px 5px; border-radius: 4px; font-size: 0.78rem; line-height: 1;
+    }
+    .series-mini-btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .series-add-row { display: flex; gap: 6px; margin-top: 7px; }
+    .series-add-row .text-input { padding: 6px 9px; font-size: 0.83rem; }
+
     .toast {
       position: fixed; bottom: 20px; left: 50%;
       transform: translateX(-50%) translateY(14px);
@@ -964,6 +1072,16 @@
         <p id="pin-error" class="pin-error" role="alert"></p>
       </form>
 
+      <form id="auth-vault-form" class="auth-vault-panel hidden" novalidate>
+        <p class="auth-vault-title">Neues Gerät verbinden</p>
+        <p class="auth-vault-sub">Einmalig euer Sync-Passwort eingeben — kein GitHub-Token nötig:</p>
+        <div class="vault-row">
+          <input id="auth-vault-pass" class="text-input" type="password" autocomplete="current-password" placeholder="Sync-Passwort…" aria-label="Sync-Passwort" />
+          <button type="submit" id="btn-auth-vault-unlock" class="btn btn-primary btn-sm">Freischalten</button>
+        </div>
+        <p id="auth-vault-error" class="form-error" role="alert" style="margin-top:4px;min-height:0;"></p>
+      </form>
+
       <div class="auth-sync-bar">
         <button type="button" id="auth-sync-pill" class="sync-pill" data-sync="local">
           <span class="sync-dot" aria-hidden="true"></span>
@@ -993,6 +1111,11 @@
         <button type="button" id="btn-open-add" class="btn btn-primary btn-sm">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           Film
+        </button>
+
+        <button type="button" id="btn-open-series" class="btn btn-secondary btn-sm" title="Filmreihe oder Studio Ghibli eintragen">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg>
+          Reihe
         </button>
 
         <button type="button" id="btn-open-add-video" class="btn btn-yt btn-sm">
@@ -1380,61 +1503,189 @@
     </div>
   </div>
 
+  <!-- ================= SERIES / COLLECTION (FILMREIHE & STUDIO GHIBLI) MODAL ================= -->
+  <div id="series-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="series-modal-title">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h2 id="series-modal-title" class="modal-title">Filmreihe / Studio Ghibli</h2>
+        <button type="button" id="btn-close-series-modal" class="icon-btn" aria-label="Schließen">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="author-lock-banner">
+        <span>Immer genau <strong>1 Film aktiv im Pool</strong> — nach dem Schauen rückt automatisch der nächste nach.</span>
+        <span id="series-modal-author-badge" class="author-badge"></span>
+      </div>
+
+      <div id="series-preset-bar" class="series-preset-bar">
+        <span class="series-preset-label">Schnellauswahl (1 Klick):</span>
+        <button type="button" class="series-preset-btn ghibli" data-series-preset="studio-ghibli">✨ Studio Ghibli (24)</button>
+        <button type="button" class="series-preset-btn" data-series-preset="lotr">Der Herr der Ringe (3)</button>
+        <button type="button" class="series-preset-btn" data-series-preset="hobbit">Der Hobbit (3)</button>
+        <button type="button" class="series-preset-btn" data-series-preset="harry-potter">Harry Potter (8)</button>
+        <button type="button" class="series-preset-btn" data-series-preset="dune">Dune (2)</button>
+        <select id="series-more-presets" class="series-preset-select" aria-label="Weitere Filmreihen">
+          <option value="">Weitere Reihen…</option>
+          <option value="star-wars-ot">Star Wars: Original-Trilogie (3)</option>
+          <option value="star-wars-pt">Star Wars: Prequel-Trilogie (3)</option>
+          <option value="matrix">Matrix (4)</option>
+          <option value="dark-knight">The Dark Knight Trilogie (3)</option>
+          <option value="godfather">Der Pate Trilogie (3)</option>
+          <option value="bttf">Zurück in die Zukunft (3)</option>
+          <option value="pirates">Fluch der Karibik (5)</option>
+          <option value="hunger-games">Die Tribute von Panem (5)</option>
+          <option value="bond-craig">James Bond – Daniel Craig (5)</option>
+          <option value="bibi-tina">Bibi &amp; Tina (4)</option>
+          <option value="wilde-kerle">Die Wilden Kerle (5)</option>
+          <option value="wilde-huehner">Die Wilden Hühner (3)</option>
+          <option value="kaenguru">Die Känguru-Chroniken (2)</option>
+          <option value="toy-story">Toy Story (4)</option>
+          <option value="shrek">Shrek (4)</option>
+          <option value="john-wick">John Wick (4)</option>
+        </select>
+      </div>
+
+      <form id="series-form" novalidate>
+        <input type="hidden" id="series-edit-id" value="" />
+        <input type="hidden" id="series-source-movie-id" value="" />
+
+        <div class="field-row-2">
+          <div class="field">
+            <label for="series-name-input" class="field-label">Name der Reihe / Sammlung *</label>
+            <input id="series-name-input" class="text-input" type="text" required maxlength="100" placeholder="z. B. Der Herr der Ringe oder Studio Ghibli" />
+          </div>
+          <div class="field">
+            <span class="field-label">Welcher Teil rückt nach?</span>
+            <div class="segmented" role="group" aria-label="Reihenfolge-Modus" style="width:100%;">
+              <button type="button" class="seg-btn active" style="flex:1;" data-series-mode="sequential">In Reihenfolge</button>
+              <button type="button" class="seg-btn" style="flex:1;" data-series-mode="random">Zufällig nächster</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="series-items-header">
+            <span class="field-label" style="margin:0;">Filme der Reihe (<span id="series-items-count">0</span>)</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" id="btn-series-detect-wd" class="btn btn-secondary btn-sm hidden" style="padding:3px 8px;font-size:0.74rem;">Aus Datenbank erkennen</button>
+              <span class="series-items-hint">Status antippen: Im Pool · Wartet · Überspringen</span>
+            </div>
+          </div>
+          <div id="series-items-list" class="series-items-list"></div>
+          <div class="series-add-row">
+            <input id="series-add-title" class="text-input" style="flex:1;" type="text" maxlength="120" placeholder="Weiteren Teil hinzufügen (Titel oder IMDb tt…)" />
+            <input id="series-add-year" class="text-input" style="width:86px;" type="number" min="1900" max="2035" placeholder="Jahr" />
+            <button type="button" id="btn-series-add-item" class="btn btn-secondary btn-sm">+ Teil</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Standard-Genre(s) für diese Reihe *</span>
+          <div id="series-genre-options" class="genre-select-grid" role="group"></div>
+        </div>
+
+        <p id="series-form-error" class="form-error" role="alert"></p>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-delete-series" class="btn btn-danger btn-sm hidden" style="margin-right:auto;">Reihe auflösen</button>
+          <button type="button" id="btn-cancel-series" class="btn btn-ghost">Abbrechen</button>
+          <button type="submit" id="btn-save-series" class="btn btn-primary">Reihe aktivieren</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ================= GITHUB SYNC MODAL ================= -->
   <div id="sync-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
     <div class="modal">
       <div class="modal-header">
-        <h2 id="sync-modal-title" class="modal-title">GitHub-Sync</h2>
+        <h2 id="sync-modal-title" class="modal-title">Geräte-Sync</h2>
         <button type="button" id="btn-close-sync-modal" class="icon-btn" aria-label="Schließen">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div class="guide-box">
-        <strong>Einmalige Einrichtung (~1 Min.):</strong>
-        <ol>
-          <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub Fine-grained Token erstellen</a>.</li>
-          <li><em>Only select repositories</em> → <code>scr4ppi/Filmliste</code> (euer privates Repo).</li>
-          <li><em>Repository permissions</em> → <strong>Contents: Read and write</strong> → Token hier einfügen.</li>
-        </ol>
-      </div>
-
-      <form id="sync-form" novalidate>
-        <div class="field">
-          <label for="gh-repo-input" class="field-label">GitHub Repository (Benutzer/Repo)</label>
-          <input id="gh-repo-input" class="text-input" type="text" placeholder="scr4ppi/Filmliste" autocomplete="off" />
+      <!-- 1) Shown on UNCONNECTED devices when vault.json exists -->
+      <form id="modal-vault-unlock-form" class="vault-box hidden" novalidate>
+        <div class="vault-box-title">
+          <span>Mit Sync-Passwort verbinden</span>
         </div>
-
-        <div class="field-row-2">
-          <div class="field">
-            <label for="gh-branch-input" class="field-label">Branch</label>
-            <input id="gh-branch-input" class="text-input" type="text" placeholder="main" autocomplete="off" />
-          </div>
-          <div class="field">
-            <label for="gh-path-input" class="field-label">Datei</label>
-            <input id="gh-path-input" class="text-input" type="text" placeholder="movies.json" autocomplete="off" />
-          </div>
+        <p>Gib einmalig euer kurzes Sync-Passwort ein — kein GitHub-Token nötig:</p>
+        <div class="vault-row">
+          <input id="modal-vault-pass" class="text-input" type="password" autocomplete="current-password" placeholder="Sync-Passwort…" aria-label="Sync-Passwort" />
+          <button type="submit" id="btn-modal-vault-unlock" class="btn btn-primary btn-sm">Freischalten</button>
         </div>
-
-        <div class="field">
-          <label for="gh-token-input" class="field-label">GitHub Token (bleibt nur lokal im Browser)</label>
-          <input id="gh-token-input" class="text-input" type="password" placeholder="github_pat_…" autocomplete="off" />
-        </div>
-
-        <p id="sync-form-msg" class="form-error" role="status"></p>
-
-        <div class="modal-footer">
-          <button type="button" id="btn-disconnect-sync" class="btn btn-danger btn-sm hidden" style="margin-right: auto;">Trennen</button>
-          <button type="button" id="btn-cancel-sync" class="btn btn-ghost">Schließen</button>
-          <button type="submit" id="btn-save-sync" class="btn btn-primary">Verbinden</button>
-        </div>
+        <p id="modal-vault-msg" class="form-error" style="margin-top:5px;min-height:0;"></p>
       </form>
 
-      <div id="sync-share-box" class="share-box hidden">
-        <strong>Zweites Gerät in 1 Klick verbinden:</strong>
-        <p>Kopiere den Sync-Link und schicke ihn privat an Laura bzw. Jan (der Token bleibt nur im URL-Anker und wird beim Öffnen direkt wieder entfernt).</p>
-        <button type="button" id="btn-copy-sync-link" class="btn btn-secondary btn-sm">Sync-Link kopieren</button>
+      <!-- 2) Shown on CONNECTED devices to create / update the short Sync-Passwort -->
+      <div id="sync-vault-setup-box" class="vault-box hidden">
+        <div class="vault-box-title">
+          <span>Sync-Passwort für alle Geräte</span>
+          <span id="vault-status-badge" class="lookup-source"></span>
+        </div>
+        <p>Lege einmal ein kurzes, eigenes Passwort fest. Auf neuen Geräten (Handy, Laptop, Tablet, TV) gebt ihr dann <strong>nur dieses Passwort</strong> statt des langen GitHub-Tokens ein:</p>
+        <form id="vault-setup-form" class="vault-row" novalidate>
+          <input id="vault-new-pass" class="text-input" type="password" autocomplete="new-password" minlength="4" placeholder="Eigenes Sync-Passwort wählen (mind. 4 Zeichen)…" aria-label="Neues Sync-Passwort" />
+          <button type="submit" id="btn-save-vault" class="btn btn-primary btn-sm">Passwort speichern</button>
+        </form>
+        <p id="vault-setup-msg" class="form-error" style="margin-top:6px;min-height:0;"></p>
+        <div id="vault-fallback-box" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+          <p style="margin:0 0 6px;font-size:0.77rem;">Dein aktueller GitHub-Token darf nur in <code>Filmliste</code> schreiben, noch nicht in <code>Filmliste-App</code>. Entweder gib dem Token unter GitHub auch Rechte auf <code>Filmliste-App</code> — oder kopiere diesen sicher verschlüsselten Tresor-Block:</p>
+          <button type="button" id="btn-copy-vault-json" class="btn btn-secondary btn-sm">Verschlüsselten Tresor kopieren</button>
+        </div>
       </div>
+
+      <details id="sync-advanced-details" class="sync-details" open>
+        <summary id="sync-advanced-summary">GitHub-Token Verbindung (Einmalige Basis-Einrichtung)</summary>
+
+        <div class="guide-box">
+          <strong>Einmalige Token-Einrichtung (~1 Min.):</strong>
+          <ol>
+            <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub Fine-grained Token erstellen</a>.</li>
+            <li><em>Only select repositories</em> → <code>scr4ppi/Filmliste</code> &amp; <code>scr4ppi/Filmliste-App</code> auswählen.</li>
+            <li><em>Repository permissions</em> → <strong>Contents: Read and write</strong> → Token unten einfügen, danach oben euer kurzes <strong>Sync-Passwort</strong> festlegen.</li>
+          </ol>
+        </div>
+
+        <form id="sync-form" novalidate>
+          <div class="field">
+            <label for="gh-repo-input" class="field-label">GitHub Repository (Benutzer/Repo)</label>
+            <input id="gh-repo-input" class="text-input" type="text" placeholder="scr4ppi/Filmliste" autocomplete="off" />
+          </div>
+
+          <div class="field-row-2">
+            <div class="field">
+              <label for="gh-branch-input" class="field-label">Branch</label>
+              <input id="gh-branch-input" class="text-input" type="text" placeholder="main" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="gh-path-input" class="field-label">Datei</label>
+              <input id="gh-path-input" class="text-input" type="text" placeholder="movies.json" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="gh-token-input" class="field-label">GitHub Token (bleibt lokal bzw. AES-256-verschlüsselt)</label>
+            <input id="gh-token-input" class="text-input" type="password" placeholder="github_pat_…" autocomplete="off" />
+          </div>
+
+          <p id="sync-form-msg" class="form-error" role="status"></p>
+
+          <div class="modal-footer">
+            <button type="button" id="btn-disconnect-sync" class="btn btn-danger btn-sm hidden" style="margin-right: auto;">Trennen</button>
+            <button type="button" id="btn-cancel-sync" class="btn btn-ghost">Schließen</button>
+            <button type="submit" id="btn-save-sync" class="btn btn-primary">Verbinden</button>
+          </div>
+        </form>
+
+        <div id="sync-share-box" class="share-box hidden">
+          <strong>Oder Direkt-Link teilen:</strong>
+          <p>Kopiert einen 1-Klick-Link für ein weiteres Gerät.</p>
+          <button type="button" id="btn-copy-sync-link" class="btn btn-secondary btn-sm">Sync-Link kopieren</button>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -1664,19 +1915,26 @@
         return sha256Fallback(input);
       }
 
-      function utf8ToBase64(str) {
-        const bytes = new TextEncoder().encode(str);
+      function bytesToBase64(bytes) {
         let binary = '';
         for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
         return btoa(binary);
       }
 
-      function base64ToUtf8(b64) {
+      function base64ToBytes(b64) {
         const clean = String(b64).replace(/\s+/g, '');
         const binary = atob(clean);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-        return new TextDecoder().decode(bytes);
+        return bytes;
+      }
+
+      function utf8ToBase64(str) {
+        return bytesToBase64(new TextEncoder().encode(str));
+      }
+
+      function base64ToUtf8(b64) {
+        return new TextDecoder().decode(base64ToBytes(b64));
       }
 
       function toBase64Url(str) {
@@ -1689,6 +1947,270 @@
         return base64ToUtf8(b64);
       }
 
+      const VAULT_PBKDF2_ITER = 310000;
+
+      async function deriveVaultKey(password, saltBytes, iterations = VAULT_PBKDF2_ITER) {
+        if (!window.crypto || !crypto.subtle) throw new Error('Browser unterstützt keine WebCrypto-Verschlüsselung.');
+        const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+      }
+
+      async function encryptVaultPayload(secretObj, password) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveVaultKey(password, salt, VAULT_PBKDF2_ITER);
+        const plainBytes = new TextEncoder().encode(JSON.stringify(secretObj));
+        const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plainBytes);
+        return {
+          configured: true,
+          v: 1,
+          alg: 'AES-256-GCM',
+          kdf: 'PBKDF2-SHA256',
+          iter: VAULT_PBKDF2_ITER,
+          salt: bytesToBase64(salt),
+          iv: bytesToBase64(iv),
+          ct: bytesToBase64(new Uint8Array(cipherBuf)),
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      async function decryptVaultPayload(vaultObj, password) {
+        if (!vaultObj || !vaultObj.ct || !vaultObj.salt || !vaultObj.iv) {
+          throw new Error('Kein gültiger Sync-Tresor gefunden.');
+        }
+        const salt = base64ToBytes(vaultObj.salt);
+        const iv = base64ToBytes(vaultObj.iv);
+        const ct = base64ToBytes(vaultObj.ct);
+        const iter = Number(vaultObj.iter) > 1000 ? Number(vaultObj.iter) : VAULT_PBKDF2_ITER;
+        const key = await deriveVaultKey(password, salt, iter);
+        let plainBuf;
+        try {
+          plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+        } catch (_) {
+          throw new Error('Falsches Sync-Passwort.');
+        }
+        return JSON.parse(new TextDecoder().decode(new Uint8Array(plainBuf)));
+      }
+
+      // ================= CURATED SERIES & STUDIO GHIBLI PRESETS =================
+      const SERIES_PRESETS = {
+        'studio-ghibli': {
+          id: 'studio-ghibli',
+          name: 'Studio Ghibli',
+          isCollection: true,
+          defaultMode: 'random',
+          genres: ['Animation', 'Fantasy', 'Abenteuer'],
+          items: [
+            { title: 'Nausicaä aus dem Tal der Winde', year: 1984, imdbId: 'tt0087544', runtimeMin: 117, director: 'Hayao Miyazaki', genres: ['Animation', 'Fantasy', 'Abenteuer', 'Sci-Fi'] },
+            { title: 'Das Schloss im Himmel', year: 1986, imdbId: 'tt0092067', runtimeMin: 124, director: 'Hayao Miyazaki', genres: ['Animation', 'Fantasy', 'Abenteuer'] },
+            { title: 'Mein Nachbar Totoro', year: 1988, imdbId: 'tt0096283', runtimeMin: 86, director: 'Hayao Miyazaki', genres: ['Animation', 'Fantasy'] },
+            { title: 'Die letzten Glühwürmchen', year: 1988, imdbId: 'tt0095327', runtimeMin: 89, director: 'Isao Takahata', genres: ['Animation', 'Drama'] },
+            { title: 'Kikis kleiner Lieferservice', year: 1989, imdbId: 'tt0097814', runtimeMin: 103, director: 'Hayao Miyazaki', genres: ['Animation', 'Fantasy', 'Abenteuer'] },
+            { title: 'Tränen der Erinnerung', year: 1991, imdbId: 'tt0102587', runtimeMin: 119, director: 'Isao Takahata', genres: ['Animation', 'Drama', 'Romanze'] },
+            { title: 'Porco Rosso', year: 1992, imdbId: 'tt0104652', runtimeMin: 94, director: 'Hayao Miyazaki', genres: ['Animation', 'Fantasy', 'Abenteuer'] },
+            { title: 'Flüstern des Meeres', year: 1993, imdbId: 'tt0108432', runtimeMin: 72, director: 'Tomomi Mochizuki', genres: ['Animation', 'Drama', 'Romanze'] },
+            { title: 'Pom Poko', year: 1994, imdbId: 'tt0110008', runtimeMin: 119, director: 'Isao Takahata', genres: ['Animation', 'Fantasy', 'Komödie'] },
+            { title: 'Stimme des Herzens', year: 1995, imdbId: 'tt0113824', runtimeMin: 111, director: 'Yoshifumi Kondō', genres: ['Animation', 'Drama', 'Romanze'] },
+            { title: 'Prinzessin Mononoke', year: 1997, imdbId: 'tt0119698', runtimeMin: 134, director: 'Hayao Miyazaki', genres: ['Animation', 'Fantasy', 'Abenteuer'] },
+            { title: 'Meine Nachbarn die Yamadas', year: 1999, imdbId: 'tt0206013', runtimeMin: 104, director: 'Isao Takahata', genres: ['Animation', 'Komödie'] },
+            { title: 'Chihiros Reise ins Zauberland', year: 2001, imdbId: 'tt0245429', runtimeMin: 125, director: 'Hayao Miyazaki', genres: ['Animation', 'Fantasy', 'Abenteuer'] },
+            { title: 'Das Königreich der Katzen', year: 2002, imdbId: 'tt0347618', runtimeMin: 75, director: 'Hiroyuki Morita', genres: ['Animation', 'Fantasy', 'Abenteuer'] },
+            { title: 'Das wandelnde Schloss', year: 2004, imdbId: 'tt0347149', runtimeMin: 119, director: 'Hayao Miyazaki', genres: ['Animation', 'Fantasy', 'Abenteuer', 'Romanze'] },
+            { title: 'Die Chroniken von Erdsee', year: 2006, imdbId: 'tt0495596', runtimeMin: 115, director: 'Gorō Miyazaki', genres: ['Animation', 'Fantasy', 'Abenteuer'] },
+            { title: 'Ponyo – Das große Abenteuer am Meer', year: 2008, imdbId: 'tt0876563', runtimeMin: 101, director: 'Hayao Miyazaki', genres: ['Animation', 'Fantasy', 'Abenteuer'] },
+            { title: 'Arrietty – Die wundersame Welt der Borger', year: 2010, imdbId: 'tt1568921', runtimeMin: 94, director: 'Hiromasa Yonebayashi', genres: ['Animation', 'Fantasy'] },
+            { title: 'Der Mohnblumenberg', year: 2011, imdbId: 'tt1798188', runtimeMin: 91, director: 'Gorō Miyazaki', genres: ['Animation', 'Drama', 'Romanze'] },
+            { title: 'Wie der Wind sich hebt', year: 2013, imdbId: 'tt2013293', runtimeMin: 126, director: 'Hayao Miyazaki', genres: ['Animation', 'Drama', 'Romanze'] },
+            { title: 'Die Legende der Prinzessin Kaguya', year: 2013, imdbId: 'tt2576852', runtimeMin: 137, director: 'Isao Takahata', genres: ['Animation', 'Fantasy', 'Drama'] },
+            { title: 'Erinnerungen an Marnie', year: 2014, imdbId: 'tt3398268', runtimeMin: 103, director: 'Hiromasa Yonebayashi', genres: ['Animation', 'Drama'] },
+            { title: 'Aya und die Hexe', year: 2020, imdbId: 'tt12441478', runtimeMin: 82, director: 'Gorō Miyazaki', genres: ['Animation', 'Fantasy'] },
+            { title: 'Der Junge und der Reiher', year: 2023, imdbId: 'tt6587046', runtimeMin: 124, director: 'Hayao Miyazaki', genres: ['Animation', 'Fantasy', 'Abenteuer'] }
+          ]
+        },
+        'lotr': {
+          id: 'lotr', name: 'Der Herr der Ringe', defaultMode: 'sequential', genres: ['Fantasy', 'Abenteuer', 'Action'],
+          items: [
+            { title: 'Der Herr der Ringe: Die Gefährten', year: 2001, imdbId: 'tt0120737', runtimeMin: 178, director: 'Peter Jackson' },
+            { title: 'Der Herr der Ringe: Die zwei Türme', year: 2002, imdbId: 'tt0167261', runtimeMin: 179, director: 'Peter Jackson' },
+            { title: 'Der Herr der Ringe: Die Rückkehr des Königs', year: 2003, imdbId: 'tt0167260', runtimeMin: 201, director: 'Peter Jackson' }
+          ]
+        },
+        'hobbit': {
+          id: 'hobbit', name: 'Der Hobbit', defaultMode: 'sequential', genres: ['Fantasy', 'Abenteuer', 'Action'],
+          items: [
+            { title: 'Der Hobbit: Eine unerwartete Reise', year: 2012, imdbId: 'tt0903624', runtimeMin: 169, director: 'Peter Jackson' },
+            { title: 'Der Hobbit: Smaugs Einöde', year: 2013, imdbId: 'tt1170358', runtimeMin: 161, director: 'Peter Jackson' },
+            { title: 'Der Hobbit: Die Schlacht der fünf Heere', year: 2014, imdbId: 'tt2310332', runtimeMin: 144, director: 'Peter Jackson' }
+          ]
+        },
+        'harry-potter': {
+          id: 'harry-potter', name: 'Harry Potter', defaultMode: 'sequential', genres: ['Fantasy', 'Abenteuer'],
+          items: [
+            { title: 'Harry Potter und der Stein der Weisen', year: 2001, imdbId: 'tt0241527', runtimeMin: 152, director: 'Chris Columbus' },
+            { title: 'Harry Potter und die Kammer des Schreckens', year: 2002, imdbId: 'tt0295297', runtimeMin: 161, director: 'Chris Columbus' },
+            { title: 'Harry Potter und der Gefangene von Askaban', year: 2004, imdbId: 'tt0304141', runtimeMin: 142, director: 'Alfonso Cuarón' },
+            { title: 'Harry Potter und der Feuerkelch', year: 2005, imdbId: 'tt0330373', runtimeMin: 157, director: 'Mike Newell' },
+            { title: 'Harry Potter und der Orden des Phönix', year: 2007, imdbId: 'tt0373889', runtimeMin: 138, director: 'David Yates' },
+            { title: 'Harry Potter und der Halbblutprinz', year: 2009, imdbId: 'tt0417741', runtimeMin: 153, director: 'David Yates' },
+            { title: 'Harry Potter und die Heiligtümer des Todes – Teil 1', year: 2010, imdbId: 'tt0926084', runtimeMin: 146, director: 'David Yates' },
+            { title: 'Harry Potter und die Heiligtümer des Todes – Teil 2', year: 2011, imdbId: 'tt1201607', runtimeMin: 130, director: 'David Yates' }
+          ]
+        },
+        'dune': {
+          id: 'dune', name: 'Dune', defaultMode: 'sequential', genres: ['Sci-Fi', 'Abenteuer', 'Drama'],
+          items: [
+            { title: 'Dune', year: 2021, imdbId: 'tt1160419', runtimeMin: 155, director: 'Denis Villeneuve' },
+            { title: 'Dune: Part Two', year: 2024, imdbId: 'tt15239678', runtimeMin: 166, director: 'Denis Villeneuve' }
+          ]
+        },
+        'star-wars-ot': {
+          id: 'star-wars-ot', name: 'Star Wars (Original-Trilogie)', defaultMode: 'sequential', genres: ['Sci-Fi', 'Abenteuer', 'Fantasy'],
+          items: [
+            { title: 'Krieg der Sterne (Episode IV)', year: 1977, imdbId: 'tt0076759', runtimeMin: 121, director: 'George Lucas' },
+            { title: 'Das Imperium schlägt zurück (Episode V)', year: 1980, imdbId: 'tt0080684', runtimeMin: 124, director: 'Irvin Kershner' },
+            { title: 'Die Rückkehr der Jedi-Ritter (Episode VI)', year: 1983, imdbId: 'tt0086190', runtimeMin: 131, director: 'Richard Marquand' }
+          ]
+        },
+        'star-wars-pt': {
+          id: 'star-wars-pt', name: 'Star Wars (Prequel-Trilogie)', defaultMode: 'sequential', genres: ['Sci-Fi', 'Abenteuer', 'Action'],
+          items: [
+            { title: 'Star Wars: Episode I – Die dunkle Bedrohung', year: 1999, imdbId: 'tt0120915', runtimeMin: 136, director: 'George Lucas' },
+            { title: 'Star Wars: Episode II – Angriff der Klonkrieger', year: 2002, imdbId: 'tt0121765', runtimeMin: 142, director: 'George Lucas' },
+            { title: 'Star Wars: Episode III – Die Rache der Sith', year: 2005, imdbId: 'tt0121766', runtimeMin: 140, director: 'George Lucas' }
+          ]
+        },
+        'matrix': {
+          id: 'matrix', name: 'Matrix', defaultMode: 'sequential', genres: ['Sci-Fi', 'Action'],
+          items: [
+            { title: 'Matrix', year: 1999, imdbId: 'tt0133093', runtimeMin: 136, director: 'Lana & Lilly Wachowski' },
+            { title: 'Matrix Reloaded', year: 2003, imdbId: 'tt0234215', runtimeMin: 138, director: 'Lana & Lilly Wachowski' },
+            { title: 'Matrix Revolutions', year: 2003, imdbId: 'tt0242653', runtimeMin: 129, director: 'Lana & Lilly Wachowski' },
+            { title: 'Matrix Resurrections', year: 2021, imdbId: 'tt10838180', runtimeMin: 148, director: 'Lana Wachowski' }
+          ]
+        },
+        'dark-knight': {
+          id: 'dark-knight', name: 'The Dark Knight Trilogie', defaultMode: 'sequential', genres: ['Action', 'Thriller', 'Drama'],
+          items: [
+            { title: 'Batman Begins', year: 2005, imdbId: 'tt0372784', runtimeMin: 140, director: 'Christopher Nolan' },
+            { title: 'The Dark Knight', year: 2008, imdbId: 'tt0468569', runtimeMin: 152, director: 'Christopher Nolan' },
+            { title: 'The Dark Knight Rises', year: 2012, imdbId: 'tt1345836', runtimeMin: 164, director: 'Christopher Nolan' }
+          ]
+        },
+        'godfather': {
+          id: 'godfather', name: 'Der Pate', defaultMode: 'sequential', genres: ['Drama', 'Krimi'],
+          items: [
+            { title: 'Der Pate', year: 1972, imdbId: 'tt0068646', runtimeMin: 175, director: 'Francis Ford Coppola' },
+            { title: 'Der Pate – Teil II', year: 1974, imdbId: 'tt0071562', runtimeMin: 202, director: 'Francis Ford Coppola' },
+            { title: 'Der Pate – Teil III', year: 1990, imdbId: 'tt0099674', runtimeMin: 162, director: 'Francis Ford Coppola' }
+          ]
+        },
+        'bttf': {
+          id: 'bttf', name: 'Zurück in die Zukunft', defaultMode: 'sequential', genres: ['Sci-Fi', 'Komödie', 'Abenteuer'],
+          items: [
+            { title: 'Zurück in die Zukunft', year: 1985, imdbId: 'tt0088763', runtimeMin: 116, director: 'Robert Zemeckis' },
+            { title: 'Zurück in die Zukunft II', year: 1989, imdbId: 'tt0096874', runtimeMin: 108, director: 'Robert Zemeckis' },
+            { title: 'Zurück in die Zukunft III', year: 1990, imdbId: 'tt0099088', runtimeMin: 118, director: 'Robert Zemeckis' }
+          ]
+        },
+        'pirates': {
+          id: 'pirates', name: 'Fluch der Karibik', defaultMode: 'sequential', genres: ['Abenteuer', 'Action', 'Fantasy'],
+          items: [
+            { title: 'Fluch der Karibik', year: 2003, imdbId: 'tt0325980', runtimeMin: 143, director: 'Gore Verbinski' },
+            { title: 'Pirates of the Caribbean – Fluch der Karibik 2', year: 2006, imdbId: 'tt0383574', runtimeMin: 151, director: 'Gore Verbinski' },
+            { title: 'Pirates of the Caribbean – Am Ende der Welt', year: 2007, imdbId: 'tt0449088', runtimeMin: 169, director: 'Gore Verbinski' },
+            { title: 'Pirates of the Caribbean – Fremde Gezeiten', year: 2011, imdbId: 'tt1298650', runtimeMin: 136, director: 'Rob Marshall' },
+            { title: 'Pirates of the Caribbean – Salazars Rache', year: 2017, imdbId: 'tt1790809', runtimeMin: 129, director: 'Joachim Rønning' }
+          ]
+        },
+        'hunger-games': {
+          id: 'hunger-games', name: 'Die Tribute von Panem', defaultMode: 'sequential', genres: ['Sci-Fi', 'Abenteuer', 'Action'],
+          items: [
+            { title: 'Die Tribute von Panem – The Hunger Games', year: 2012, imdbId: 'tt1392170', runtimeMin: 142, director: 'Gary Ross' },
+            { title: 'Die Tribute von Panem – Catching Fire', year: 2013, imdbId: 'tt1951264', runtimeMin: 146, director: 'Francis Lawrence' },
+            { title: 'Die Tribute von Panem – Mockingjay Teil 1', year: 2014, imdbId: 'tt1951265', runtimeMin: 123, director: 'Francis Lawrence' },
+            { title: 'Die Tribute von Panem – Mockingjay Teil 2', year: 2015, imdbId: 'tt1951266', runtimeMin: 137, director: 'Francis Lawrence' },
+            { title: 'Die Tribute von Panem – The Ballad of Songbirds and Snakes', year: 2023, imdbId: 'tt10545296', runtimeMin: 157, director: 'Francis Lawrence' }
+          ]
+        },
+        'bond-craig': {
+          id: 'bond-craig', name: 'James Bond (Daniel Craig)', defaultMode: 'sequential', genres: ['Action', 'Thriller'],
+          items: [
+            { title: 'James Bond 007: Casino Royale', year: 2006, imdbId: 'tt0381061', runtimeMin: 144, director: 'Martin Campbell' },
+            { title: 'James Bond 007: Ein Quantum Trost', year: 2008, imdbId: 'tt0830515', runtimeMin: 106, director: 'Marc Forster' },
+            { title: 'James Bond 007: Skyfall', year: 2012, imdbId: 'tt1074638', runtimeMin: 143, director: 'Sam Mendes' },
+            { title: 'James Bond 007: Spectre', year: 2015, imdbId: 'tt2379713', runtimeMin: 148, director: 'Sam Mendes' },
+            { title: 'James Bond 007: Keine Zeit zu sterben', year: 2021, imdbId: 'tt2382320', runtimeMin: 163, director: 'Cary Joji Fukunaga' }
+          ]
+        },
+        'bibi-tina': {
+          id: 'bibi-tina', name: 'Bibi & Tina', defaultMode: 'sequential', genres: ['Komödie', 'Fantasy'],
+          items: [
+            { title: 'Bibi & Tina – Der Film', year: 2014, imdbId: 'tt3155492', runtimeMin: 102, director: 'Detlev Buck' },
+            { title: 'Bibi & Tina: Voll verhext!', year: 2014, imdbId: 'tt3864024', runtimeMin: 105, director: 'Detlev Buck' },
+            { title: 'Bibi & Tina: Mädchen gegen Jungs', year: 2016, imdbId: 'tt4997398', runtimeMin: 110, director: 'Detlev Buck' },
+            { title: 'Bibi & Tina: Tohuwabohu Total', year: 2017, imdbId: 'tt5887518', runtimeMin: 110, director: 'Detlev Buck' }
+          ]
+        },
+        'wilde-kerle': {
+          id: 'wilde-kerle', name: 'Die Wilden Kerle', defaultMode: 'sequential', genres: ['Abenteuer', 'Fantasy'],
+          items: [
+            { title: 'Die Wilden Kerle', year: 2003, imdbId: 'tt0337741', runtimeMin: 94, director: 'Joachim Masannek' },
+            { title: 'Die Wilden Kerle 2', year: 2005, imdbId: 'tt0418325', runtimeMin: 92, director: 'Joachim Masannek' },
+            { title: 'Die Wilden Kerle 3', year: 2006, imdbId: 'tt0456020', runtimeMin: 95, director: 'Joachim Masannek' },
+            { title: 'Die Wilden Kerle 4', year: 2007, imdbId: 'tt0834900', runtimeMin: 113, director: 'Joachim Masannek' },
+            { title: 'Die Wilden Kerle 5', year: 2008, imdbId: 'tt1058579', runtimeMin: 103, director: 'Joachim Masannek' }
+          ]
+        },
+        'wilde-huehner': {
+          id: 'wilde-huehner', name: 'Die Wilden Hühner', defaultMode: 'sequential', genres: ['Komödie', 'Abenteuer'],
+          items: [
+            { title: 'Die Wilden Hühner', year: 2006, imdbId: 'tt0466195', runtimeMin: 107, director: 'Vivian Naefe' },
+            { title: 'Die Wilden Hühner und die Liebe', year: 2007, imdbId: 'tt0808526', runtimeMin: 108, director: 'Vivian Naefe' },
+            { title: 'Die Wilden Hühner und das Leben', year: 2009, imdbId: 'tt1183732', runtimeMin: 106, director: 'Vivian Naefe' }
+          ]
+        },
+        'kaenguru': {
+          id: 'kaenguru', name: 'Die Känguru-Chroniken', defaultMode: 'sequential', genres: ['Komödie'],
+          items: [
+            { title: 'Die Känguru-Chroniken', year: 2020, imdbId: 'tt9104222', runtimeMin: 92, director: 'Dani Levy' },
+            { title: 'Die Känguru-Verschwörung', year: 2022, imdbId: 'tt14005250', runtimeMin: 96, director: 'Marc-Uwe Kling' }
+          ]
+        },
+        'toy-story': {
+          id: 'toy-story', name: 'Toy Story', defaultMode: 'sequential', genres: ['Animation', 'Komödie', 'Abenteuer'],
+          items: [
+            { title: 'Toy Story', year: 1995, imdbId: 'tt0114709', runtimeMin: 81, director: 'John Lasseter' },
+            { title: 'Toy Story 2', year: 1999, imdbId: 'tt0120363', runtimeMin: 92, director: 'John Lasseter' },
+            { title: 'Toy Story 3', year: 2010, imdbId: 'tt0435761', runtimeMin: 103, director: 'Lee Unkrich' },
+            { title: 'Toy Story 4', year: 2019, imdbId: 'tt1979376', runtimeMin: 100, director: 'Josh Cooley' }
+          ]
+        },
+        'shrek': {
+          id: 'shrek', name: 'Shrek', defaultMode: 'sequential', genres: ['Animation', 'Komödie', 'Fantasy'],
+          items: [
+            { title: 'Shrek – Der tollkühne Held', year: 2001, imdbId: 'tt0126029', runtimeMin: 90, director: 'Andrew Adamson' },
+            { title: 'Shrek 2 – Der tollkühne Held kehrt zurück', year: 2004, imdbId: 'tt0298148', runtimeMin: 93, director: 'Andrew Adamson' },
+            { title: 'Shrek der Dritte', year: 2007, imdbId: 'tt0413267', runtimeMin: 93, director: 'Chris Miller' },
+            { title: 'Für immer Shrek', year: 2010, imdbId: 'tt0892791', runtimeMin: 93, director: 'Mike Mitchell' }
+          ]
+        },
+        'john-wick': {
+          id: 'john-wick', name: 'John Wick', defaultMode: 'sequential', genres: ['Action', 'Thriller'],
+          items: [
+            { title: 'John Wick', year: 2014, imdbId: 'tt2911666', runtimeMin: 101, director: 'Chad Stahelski' },
+            { title: 'John Wick: Kapitel 2', year: 2017, imdbId: 'tt4425200', runtimeMin: 122, director: 'Chad Stahelski' },
+            { title: 'John Wick: Kapitel 3', year: 2019, imdbId: 'tt6146586', runtimeMin: 131, director: 'Chad Stahelski' },
+            { title: 'John Wick: Kapitel 4', year: 2023, imdbId: 'tt10366206', runtimeMin: 169, director: 'Chad Stahelski' }
+          ]
+        }
+      };
+
       // ================= STATE =================
       const state = {
         theme: 'light',
@@ -1697,10 +2219,12 @@
         activeTab: 'movies',
         movies: [],
         videos: [],
+        series: [],
         pinHashes: { laura: USERS.laura.defaultHash, jan: USERS.jan.defaultHash },
         customGenres: [],
         deletedIds: {},
         deletedVideoIds: {},
+        deletedSeriesIds: {},
         dataUpdatedAt: new Date().toISOString(),
         filters: {
           status: 'unwatched',
@@ -1725,7 +2249,14 @@
         modalSelectedGenres: new Set(),
         modalMeta: { posterUrl: '', runtimeMin: null, director: '', rating: null, overview: '', imdbId: '', externalId: '' },
         duplicateAllowed: false,
-        lookup: { results: [], loading: false, seq: 0, wikidataOverride: '', ytOembedOverride: '' },
+        seriesModal: {
+          mode: 'sequential',
+          items: [],
+          selectedGenres: new Set(),
+          sourceExternalId: ''
+        },
+        lookup: { results: [], loading: false, seq: 0, wikidataOverride: '', ytOembedOverride: '', vaultOverride: '' },
+        vault: { available: false, data: null, lastEncryptedJson: '' },
         omdbKey: '',
         tmdbKey: '',
         gh: { ...DEFAULT_GH, token: '' },
@@ -1776,8 +2307,53 @@
           overview: m.overview ? String(m.overview).trim() : '',
           imdbId: imdbMatch ? imdbMatch[0].toLowerCase() : '',
           externalId: m.externalId ? String(m.externalId).trim() : '',
+          seriesId: m.seriesId ? String(m.seriesId).trim() : '',
           watchCount,
           watchedDates,
+          createdAt,
+          updatedAt
+        };
+      }
+
+      function normalizeSeriesItem(it) {
+        if (!it || typeof it !== 'object' || !it.title) return null;
+        const rawImdb = String(it.imdbId || '').trim();
+        const imdbMatch = rawImdb.match(/tt\d{5,10}/i);
+        const st = ['active', 'pending', 'watched', 'skipped'].includes(it.status) ? it.status : 'pending';
+        return {
+          key: String(it.key || generateId()),
+          title: String(it.title).trim(),
+          year: it.year ? Number(it.year) : null,
+          genres: Array.isArray(it.genres) ? [...new Set(it.genres.map((g) => String(g).trim()).filter(Boolean))] : [],
+          runtimeMin: Number.isFinite(Number(it.runtimeMin)) && Number(it.runtimeMin) > 0 ? Math.round(Number(it.runtimeMin)) : null,
+          director: it.director ? String(it.director).trim() : '',
+          imdbId: imdbMatch ? imdbMatch[0].toLowerCase() : '',
+          externalId: it.externalId ? String(it.externalId).trim() : '',
+          posterUrl: typeof it.posterUrl === 'string' && /^https?:\/\//i.test(it.posterUrl.trim()) ? it.posterUrl.trim() : '',
+          overview: it.overview ? String(it.overview).trim() : '',
+          status: st,
+          movieId: it.movieId ? String(it.movieId).trim() : ''
+        };
+      }
+
+      function normalizeSeries(s) {
+        if (!s || typeof s !== 'object' || !s.name || !Array.isArray(s.items)) return null;
+        const items = s.items.map(normalizeSeriesItem).filter(Boolean);
+        if (!items.length) return null;
+        const addedBy = s.addedBy === 'jan' ? 'jan' : 'laura';
+        const genres = Array.isArray(s.genres) && s.genres.length > 0
+          ? [...new Set(s.genres.map((g) => String(g).trim()).filter(Boolean))]
+          : ['Abenteuer'];
+        const createdAt = s.createdAt || new Date().toISOString();
+        const updatedAt = s.updatedAt || createdAt;
+        return {
+          id: String(s.id || generateId()),
+          name: String(s.name).trim(),
+          mode: s.mode === 'random' ? 'random' : 'sequential',
+          addedBy,
+          genres,
+          activeMovieId: s.activeMovieId ? String(s.activeMovieId).trim() : '',
+          items,
           createdAt,
           updatedAt
         };
@@ -1839,12 +2415,14 @@
 
       function buildPayload() {
         return {
-          version: 2,
+          version: 3,
           updatedAt: new Date().toISOString(),
           pinHashes: { ...state.pinHashes },
           customGenres: [...state.customGenres],
           deletedIds: { ...state.deletedIds },
           deletedVideoIds: { ...state.deletedVideoIds },
+          deletedSeriesIds: { ...state.deletedSeriesIds },
+          series: state.series,
           videos: state.videos,
           movies: state.movies
         };
@@ -1855,6 +2433,8 @@
         const rawList = Array.isArray(payload) ? payload : payload.movies;
         if (Array.isArray(rawList)) state.movies = rawList.map(normalizeMovie).filter(Boolean);
         if (Array.isArray(payload.videos)) state.videos = payload.videos.map(normalizeVideo).filter(Boolean);
+        if (Array.isArray(payload.series)) state.series = payload.series.map(normalizeSeries).filter(Boolean);
+        else if (!Array.isArray(payload)) state.series = [];
         if (payload.pinHashes && typeof payload.pinHashes === 'object') {
           if (typeof payload.pinHashes.laura === 'string' && payload.pinHashes.laura.length === 64) {
             state.pinHashes.laura = payload.pinHashes.laura === LEGACY_PIN_HASHES.laura ? USERS.laura.defaultHash : payload.pinHashes.laura;
@@ -1868,6 +2448,7 @@
         }
         if (payload.deletedIds && typeof payload.deletedIds === 'object') state.deletedIds = { ...payload.deletedIds };
         if (payload.deletedVideoIds && typeof payload.deletedVideoIds === 'object') state.deletedVideoIds = { ...payload.deletedVideoIds };
+        if (payload.deletedSeriesIds && typeof payload.deletedSeriesIds === 'object') state.deletedSeriesIds = { ...payload.deletedSeriesIds };
         state.dataUpdatedAt = payload.updatedAt || new Date().toISOString();
       }
 
@@ -1899,6 +2480,7 @@
       function mergePayloads(remote, local) {
         const mRes = mergeItemList(remote.movies, local.movies, remote.deletedIds, local.deletedIds, normalizeMovie);
         const vRes = mergeItemList(remote.videos, local.videos, remote.deletedVideoIds, local.deletedVideoIds, normalizeVideo);
+        const sRes = mergeItemList(remote.series, local.series, remote.deletedSeriesIds, local.deletedSeriesIds, normalizeSeries);
         const customGenres = [...new Set([
           ...(Array.isArray(remote.customGenres) ? remote.customGenres : []),
           ...(Array.isArray(local.customGenres) ? local.customGenres : [])
@@ -1909,12 +2491,14 @@
           jan: (remoteNewer ? remote.pinHashes?.jan : local.pinHashes?.jan) || remote.pinHashes?.jan || local.pinHashes?.jan || USERS.jan.defaultHash
         };
         return {
-          version: 2,
+          version: 3,
           updatedAt: new Date().toISOString(),
           pinHashes,
           customGenres,
           deletedIds: mRes.deleted,
           deletedVideoIds: vRes.deleted,
+          deletedSeriesIds: sRes.deleted,
+          series: sRes.items,
           videos: vRes.items,
           movies: mRes.items
         };
@@ -1963,11 +2547,14 @@
               };
               saveGhConfig();
               importedFromHash = true;
+            } else if (cfg && cfg.apiBase) {
+              state.gh.apiBase = String(cfg.apiBase).replace(/\/+$/, '');
             }
             if (cfg && typeof cfg.omdbKey === 'string' && cfg.omdbKey.trim()) { state.omdbKey = cfg.omdbKey.trim(); saveDbKeys(); }
             if (cfg && typeof cfg.tmdbKey === 'string' && cfg.tmdbKey.trim()) { state.tmdbKey = cfg.tmdbKey.trim(); saveDbKeys(); }
             if (cfg && typeof cfg.wikidataOverride === 'string' && cfg.wikidataOverride.trim()) state.lookup.wikidataOverride = cfg.wikidataOverride.trim();
             if (cfg && typeof cfg.ytOembedOverride === 'string' && cfg.ytOembedOverride.trim()) state.lookup.ytOembedOverride = cfg.ytOembedOverride.trim();
+            if (cfg && typeof cfg.vaultOverride === 'string' && cfg.vaultOverride.trim()) state.lookup.vaultOverride = cfg.vaultOverride.trim();
           } catch (_) {}
           try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) { window.location.hash = ''; }
         }
@@ -1984,7 +2571,7 @@
                   branch: String(p.branch || 'main').trim(),
                   path: String(p.path || 'movies.json').trim(),
                   token: String(p.token || '').trim(),
-                  apiBase: String(p.apiBase || DEFAULT_GH.apiBase).replace(/\/+$/, '')
+                  apiBase: String(p.apiBase || state.gh.apiBase || DEFAULT_GH.apiBase).replace(/\/+$/, '')
                 };
               }
             }
@@ -2140,12 +2727,14 @@
         authCountLaura: $('auth-count-laura'), authCountJan: $('auth-count-jan'),
         pinForm: $('pin-form'), pinUserName: $('pin-user-name'),
         pinInput: $('pin-input'), pinError: $('pin-error'),
+        authVaultForm: $('auth-vault-form'), authVaultPass: $('auth-vault-pass'),
+        btnAuthVaultUnlock: $('btn-auth-vault-unlock'), authVaultError: $('auth-vault-error'),
         authSyncPill: $('auth-sync-pill'), authSyncText: $('auth-sync-text'), btnAuthOpenSync: $('btn-auth-open-sync'),
 
         headerSyncPill: $('header-sync-pill'), headerSyncText: $('header-sync-text'),
         btnSyncNow: $('btn-sync-now'), syncRefreshIcon: $('sync-refresh-icon'),
         activeUserAvatar: $('active-user-avatar'), activeUserName: $('active-user-name'),
-        btnOpenAdd: $('btn-open-add'), btnOpenAddVideo: $('btn-open-add-video'),
+        btnOpenAdd: $('btn-open-add'), btnOpenSeries: $('btn-open-series'), btnOpenAddVideo: $('btn-open-add-video'),
         btnOpenSettings: $('btn-open-settings'), btnLogout: $('btn-logout'),
 
         tabMovies: $('tab-movies'), tabVideos: $('tab-videos'),
@@ -2201,8 +2790,25 @@
         btnAddCustomGenre: $('btn-add-custom-genre'), movieNoteInput: $('movie-note-input'),
         movieFormError: $('movie-form-error'), btnCloseMovieModal: $('btn-close-movie-modal'), btnCancelMovie: $('btn-cancel-movie'),
 
+        seriesModalBackdrop: $('series-modal-backdrop'), seriesModalTitle: $('series-modal-title'),
+        btnCloseSeriesModal: $('btn-close-series-modal'), seriesModalAuthorBadge: $('series-modal-author-badge'),
+        seriesPresetBar: $('series-preset-bar'), seriesMorePresets: $('series-more-presets'),
+        seriesForm: $('series-form'), seriesEditId: $('series-edit-id'), seriesSourceMovieId: $('series-source-movie-id'),
+        seriesNameInput: $('series-name-input'), seriesItemsCount: $('series-items-count'),
+        btnSeriesDetectWd: $('btn-series-detect-wd'), seriesItemsList: $('series-items-list'),
+        seriesAddTitle: $('series-add-title'), seriesAddYear: $('series-add-year'), btnSeriesAddItem: $('btn-series-add-item'),
+        seriesGenreOptions: $('series-genre-options'), seriesFormError: $('series-form-error'),
+        btnDeleteSeries: $('btn-delete-series'), btnCancelSeries: $('btn-cancel-series'), btnSaveSeries: $('btn-save-series'),
+
         syncModalBackdrop: $('sync-modal-backdrop'), btnCloseSyncModal: $('btn-close-sync-modal'),
         btnCancelSync: $('btn-cancel-sync'), syncForm: $('sync-form'),
+        modalVaultUnlockForm: $('modal-vault-unlock-form'), modalVaultPass: $('modal-vault-pass'),
+        btnModalVaultUnlock: $('btn-modal-vault-unlock'), modalVaultMsg: $('modal-vault-msg'),
+        syncVaultSetupBox: $('sync-vault-setup-box'), vaultStatusBadge: $('vault-status-badge'),
+        vaultSetupForm: $('vault-setup-form'), vaultNewPass: $('vault-new-pass'),
+        btnSaveVault: $('btn-save-vault'), vaultSetupMsg: $('vault-setup-msg'),
+        vaultFallbackBox: $('vault-fallback-box'), btnCopyVaultJson: $('btn-copy-vault-json'),
+        syncAdvancedDetails: $('sync-advanced-details'), syncAdvancedSummary: $('sync-advanced-summary'),
         ghRepoInput: $('gh-repo-input'), ghBranchInput: $('gh-branch-input'), ghPathInput: $('gh-path-input'),
         ghTokenInput: $('gh-token-input'), syncFormMsg: $('sync-form-msg'), btnSaveSync: $('btn-save-sync'),
         btnDisconnectSync: $('btn-disconnect-sync'), syncShareBox: $('sync-share-box'), btnCopySyncLink: $('btn-copy-sync-link'),
@@ -2222,7 +2828,7 @@
         els.toast.textContent = msg;
         els.toast.classList.add('visible');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => els.toast.classList.remove('visible'), 2800);
+        toastTimer = setTimeout(() => els.toast.classList.remove('visible'), 3200);
       }
       const escapeHtml = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
       const formatDateShort = (iso) => {
@@ -2233,7 +2839,7 @@
         const u = USERS[uid] || USERS.laura;
         return `<span class="author-badge ${u.id}"><span class="author-dot" aria-hidden="true"></span>${escapeHtml(u.name)}</span>`;
       };
-      const getAllGenres = () => Array.from(new Set([...DEFAULT_GENRES, ...state.customGenres, ...state.movies.flatMap((m) => m.genres)]));
+      const getAllGenres = () => Array.from(new Set([...DEFAULT_GENRES, ...state.customGenres, ...state.movies.flatMap((m) => m.genres), ...state.series.flatMap((s) => s.genres)]));
       const getAllVideoCategories = () => Array.from(new Set([...DEFAULT_VIDEO_CATEGORIES, ...state.videos.flatMap((v) => v.categories)]));
 
       function formatMovieSubmetaHtml(movie) {
@@ -2247,6 +2853,212 @@
         return parts.join(' · ');
       }
 
+      // ================= SERIES / COLLECTION HELPERS =================
+      function getMovieSeriesInfo(movie) {
+        if (!movie) return null;
+        let s = movie.seriesId ? state.series.find((x) => x.id === movie.seriesId) : null;
+        if (!s) s = state.series.find((x) => x.items.some((it) => it.movieId === movie.id)) || null;
+        if (!s) return null;
+        const idx = s.items.findIndex((it) => it.movieId === movie.id || (movie.imdbId && it.imdbId === movie.imdbId) || normalizeTitleKey(it.title) === normalizeTitleKey(movie.title));
+        const included = s.items.filter((it) => it.status !== 'skipped');
+        const total = included.length || s.items.length;
+        const doneCount = s.items.filter((it) => it.status === 'watched').length;
+        const pendingItems = s.items.filter((it) => it.status === 'pending');
+        const posNum = s.mode === 'sequential' && idx >= 0
+          ? s.items.slice(0, idx + 1).filter((it) => it.status !== 'skipped').length
+          : Math.min(doneCount + (movie.watchCount === 0 ? 1 : 0), total);
+        const icon = s.name.toLowerCase().includes('ghibli') ? '✨' : '📚';
+        const posLabel = s.mode === 'sequential' ? `Teil ${posNum}/${total}` : `${posNum}/${total}`;
+        let nextHint = '';
+        if (movie.watchCount === 0 && pendingItems.length > 0) {
+          if (s.mode === 'random') {
+            nextHint = `+${pendingItems.length} weitere in Reihe`;
+          } else {
+            let shortNext = pendingItems[0].title;
+            const prefixLower = s.name.toLowerCase();
+            if (shortNext.toLowerCase().startsWith(prefixLower) && shortNext.length > s.name.length + 2) {
+              const trimmed = shortNext.slice(s.name.length).replace(/^[\s:–—-]+/, '').trim();
+              if (trimmed) shortNext = trimmed;
+            }
+            nextHint = `Danach: ${shortNext}`;
+          }
+        } else if (pendingItems.length === 0 && doneCount >= total) {
+          nextHint = 'Komplett geschaut';
+        }
+        return { series: s, idx, total, doneCount, pendingCount: pendingItems.length, icon, posLabel, nextHint };
+      }
+
+      function findMatchingPresetForMovie(movie) {
+        if (!movie || movie.watchCount > 0) return null;
+        if (getMovieSeriesInfo(movie)) return null;
+        const mKey = normalizeTitleKey(movie.title);
+        const mImdb = (movie.imdbId || '').toLowerCase();
+        for (const [presetKey, preset] of Object.entries(SERIES_PRESETS)) {
+          // Skip if this series is already active in state.series
+          const alreadyActive = state.series.some((s) => normalizeTitleKey(s.name) === normalizeTitleKey(preset.name));
+          if (alreadyActive) continue;
+          const idx = preset.items.findIndex((it) =>
+            (mImdb && it.imdbId && it.imdbId.toLowerCase() === mImdb) ||
+            normalizeTitleKey(it.title) === mKey
+          );
+          if (idx >= 0) return { presetKey, preset, idx };
+        }
+        return null;
+      }
+
+      function renderSeriesBadgeHtml(movie) {
+        const info = getMovieSeriesInfo(movie);
+        if (info) {
+          return `
+            <button type="button" class="series-pill" data-action="open-series" data-series-id="${escapeHtml(info.series.id)}" title="Reihe verwalten">
+              <span>${info.icon} ${escapeHtml(info.series.name)} · ${escapeHtml(info.posLabel)}</span>
+              ${info.nextHint ? `<span class="series-pill-next">· ${escapeHtml(info.nextHint)}</span>` : ''}
+            </button>
+          `;
+        }
+        const match = findMatchingPresetForMovie(movie);
+        if (match) {
+          const isGhibli = match.presetKey === 'studio-ghibli';
+          const label = isGhibli
+            ? `✨ Als Studio Ghibli Sammlung (${match.preset.items.length} Filme)`
+            : `+ Komplette Reihe: ${match.preset.name} (${match.preset.items.length} Teile)`;
+          return `
+            <button type="button" class="series-suggest-pill" data-action="suggest-series" data-id="${escapeHtml(movie.id)}" data-preset="${escapeHtml(match.presetKey)}" title="Mit 1 Klick als komplette Reihe aktivieren">
+              ${escapeHtml(label)}
+            </button>
+          `;
+        }
+        return '';
+      }
+
+      async function enrichMovieFromWikipediaQuietly(movieId) {
+        if (state.lookup.wikidataOverride) return;
+        const m = state.movies.find((x) => x.id === movieId);
+        if (!m || (m.posterUrl && m.overview)) return;
+        try {
+          let deTitle = '';
+          if (m.imdbId) {
+            const d = await fetchWikidataJson(`https://www.wikidata.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(`haswbstatement:P345=${m.imdbId}`)}&srnamespace=0&srlimit=2&format=json&origin=*`);
+            const qid = d.query?.search?.[0]?.title;
+            if (qid) {
+              if (!m.externalId) m.externalId = `wd:${qid}`;
+              const ed = await fetchWikidataJson(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(qid)}&props=sitelinks&format=json&origin=*`);
+              deTitle = ed.entities?.[qid]?.sitelinks?.dewiki?.title || '';
+            }
+          }
+          if (!deTitle) deTitle = m.title;
+          const wRes = await fetch(`https://de.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(deTitle.replace(/ /g, '_'))}`);
+          if (wRes.ok) {
+            const wData = await wRes.json();
+            let changed = false;
+            if (!m.overview && wData.extract && wData.type !== 'disambiguation') { m.overview = wData.extract; changed = true; }
+            if (!m.posterUrl && wData.thumbnail?.source && wData.type !== 'disambiguation') { m.posterUrl = wData.thumbnail.source; changed = true; }
+            if (changed) {
+              m.updatedAt = new Date().toISOString();
+              saveLocalCache();
+              render();
+              if (isGhConfigured()) persistAndSync(`Infos für „${m.title}“ ergänzt`);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function advanceSeriesOnWatch(watchedMovie, now) {
+        const info = getMovieSeriesInfo(watchedMovie);
+        if (!info) return null;
+        const s = info.series;
+        const curItem = info.idx >= 0 ? s.items[info.idx] : null;
+        if (curItem) {
+          curItem.status = 'watched';
+          curItem.movieId = watchedMovie.id;
+        }
+
+        // Check if another active unseen movie already exists in state.movies for this series
+        const existingOpen = state.movies.find((m) =>
+          m.id !== watchedMovie.id &&
+          m.watchCount === 0 &&
+          (m.seriesId === s.id || s.items.some((it) => it.movieId === m.id))
+        );
+        if (existingOpen) {
+          s.activeMovieId = existingOpen.id;
+          s.updatedAt = now;
+          return null;
+        }
+
+        const pending = s.items.filter((it) => it.status === 'pending');
+        if (!pending.length) {
+          s.activeMovieId = '';
+          s.updatedAt = now;
+          return { series: s, completed: true };
+        }
+
+        const nextItem = s.mode === 'random'
+          ? pending[Math.floor(Math.random() * pending.length)]
+          : pending[0];
+
+        const nextGenres = nextItem.genres && nextItem.genres.length > 0 ? [...nextItem.genres] : [...s.genres];
+        const nextMovie = normalizeMovie({
+          id: generateId(),
+          title: nextItem.title,
+          year: nextItem.year || null,
+          genres: nextGenres,
+          addedBy: s.addedBy,
+          note: '',
+          posterUrl: nextItem.posterUrl || '',
+          runtimeMin: nextItem.runtimeMin || null,
+          director: nextItem.director || '',
+          rating: null,
+          overview: nextItem.overview || '',
+          imdbId: nextItem.imdbId || '',
+          externalId: nextItem.externalId || '',
+          seriesId: s.id,
+          watchCount: 0,
+          watchedDates: [],
+          createdAt: now,
+          updatedAt: now
+        });
+
+        state.movies.unshift(nextMovie);
+        nextItem.status = 'active';
+        nextItem.movieId = nextMovie.id;
+        s.activeMovieId = nextMovie.id;
+        s.updatedAt = now;
+
+        setTimeout(() => enrichMovieFromWikipediaQuietly(nextMovie.id), 50);
+        return { series: s, nextMovie };
+      }
+
+      function revertSeriesOnUnwatch(unwatchedMovie, now) {
+        if (unwatchedMovie.watchCount !== 0) return null;
+        const info = getMovieSeriesInfo(unwatchedMovie);
+        if (!info) return null;
+        const s = info.series;
+
+        // Remove any untouched auto-spawned active movie so we don't end up with 2 open movies in the same series
+        let removedTitle = '';
+        s.items.forEach((it) => {
+          if (it.movieId && it.movieId !== unwatchedMovie.id && it.status === 'active') {
+            const spawned = state.movies.find((m) => m.id === it.movieId);
+            if (spawned && spawned.watchCount === 0) {
+              removedTitle = spawned.title;
+              state.movies = state.movies.filter((m) => m.id !== spawned.id);
+              state.deletedIds[spawned.id] = now;
+              if (state.spotlight.movieId === spawned.id) state.spotlight.movieId = unwatchedMovie.id;
+              it.status = 'pending';
+              it.movieId = '';
+            }
+          }
+        });
+
+        if (info.idx >= 0) {
+          s.items[info.idx].status = 'active';
+          s.items[info.idx].movieId = unwatchedMovie.id;
+        }
+        s.activeMovieId = unwatchedMovie.id;
+        s.updatedAt = now;
+        return removedTitle;
+      }
+
       // ================= MOVIE FILTERING =================
       function matchesBaseFilters(movie) {
         const { status, search, includeGenres, excludeGenres } = state.filters;
@@ -2256,7 +3068,8 @@
         if (includeGenres.size > 0 && !movie.genres.some((g) => includeGenres.has(g))) return false;
         if (search.trim()) {
           const q = search.trim().toLowerCase();
-          const hay = `${movie.title} ${movie.note} ${movie.overview} ${movie.director} ${movie.genres.join(' ')} ${movie.year || ''}`.toLowerCase();
+          const sInfo = getMovieSeriesInfo(movie);
+          const hay = `${movie.title} ${movie.note} ${movie.overview} ${movie.director} ${movie.genres.join(' ')} ${movie.year || ''} ${sInfo ? sInfo.series.name : ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2291,7 +3104,11 @@
         els.authSyncPill.dataset.sync = st;
         els.authSyncText.textContent = connected
           ? (st === 'error' ? `Sync-Fehler (${repoLabel})` : st === 'syncing' ? `Synchronisiert…` : `Verbunden: ${repoLabel}`)
-          : 'Nur lokal gespeichert';
+          : (state.vault.available ? 'Noch nicht freigeschaltet' : 'Nur lokal gespeichert');
+
+        if (els.authVaultForm) {
+          els.authVaultForm.classList.toggle('hidden', connected || !state.vault.available);
+        }
       }
 
       function render() {
@@ -2383,9 +3200,11 @@
         els.spotlightSubmeta.innerHTML = sub;
         els.spotlightSubmeta.classList.toggle('hidden', !sub);
 
+        const sInfo = getMovieSeriesInfo(movie);
         const watchText = movie.watchCount === 0 ? 'Noch offen' : `${movie.watchCount}× geschaut`;
         els.spotlightMeta.innerHTML = `
           ${authorBadgeHtml(movie.addedBy)}
+          ${sInfo ? `<span class="genre-tag" style="background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-border);font-weight:600;">${sInfo.icon} ${escapeHtml(sInfo.series.name)} · ${escapeHtml(sInfo.posLabel)}</span>` : ''}
           ${movie.genres.map((g) => `<span class="genre-tag">${escapeHtml(g)}</span>`).join('')}
           <span class="genre-tag" style="color:${movie.watchCount > 0 ? 'var(--ok)' : 'var(--text-muted)'};">${watchText}</span>
         `;
@@ -2401,9 +3220,11 @@
         const items = getWatchlistMovies();
         const total = state.movies.length;
         const unwatched = state.movies.filter((m) => m.watchCount === 0).length;
-        els.listCount.textContent = items.length === total
+        const seriesCount = state.series.length;
+        const seriesText = seriesCount > 0 ? ` · ${seriesCount} ${seriesCount === 1 ? 'Reihe' : 'Reihen'} aktiv` : '';
+        els.listCount.textContent = (items.length === total
           ? `${total} Filme (${unwatched} offen)`
-          : `${items.length} von ${total} Filmen angezeigt`;
+          : `${items.length} von ${total} Filmen angezeigt`) + seriesText;
 
         if (!items.length) {
           els.movieGrid.innerHTML = `
@@ -2423,6 +3244,8 @@
           const watched = movie.watchCount > 0;
           const last = movie.watchedDates.length ? formatDateShort(movie.watchedDates[movie.watchedDates.length - 1]) : '';
           const sub = formatMovieSubmetaHtml(movie);
+          const sInfo = getMovieSeriesInfo(movie);
+          const seriesBadge = renderSeriesBadgeHtml(movie);
           return `
             <article class="movie-card ${watched ? 'is-watched' : ''}" data-id="${escapeHtml(movie.id)}">
               <div class="movie-top-row">
@@ -2438,6 +3261,7 @@
                   <div class="movie-genres">${movie.genres.map((g) => `<span class="genre-tag">${escapeHtml(g)}</span>`).join('')}</div>
                 </div>
               </div>
+              ${seriesBadge}
               ${movie.overview ? `<p class="movie-overview" title="${escapeHtml(movie.overview)}">${escapeHtml(movie.overview)}</p>` : ''}
               ${movie.note ? `<p class="movie-note">${escapeHtml(movie.note)}</p>` : ''}
               <div class="movie-footer">
@@ -2451,6 +3275,11 @@
                     <span class="stepper-divider"></span>
                     <button type="button" class="stepper-btn plus" data-action="watch" data-id="${escapeHtml(movie.id)}" title="Geschaut +1">+1 Geschaut</button>
                   </div>
+                  ${!sInfo && !watched ? `
+                    <button type="button" class="icon-btn" data-action="make-series" data-id="${escapeHtml(movie.id)}" title="Als Filmreihe anlegen" aria-label="Als Filmreihe anlegen">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg>
+                    </button>
+                  ` : ''}
                   <button type="button" class="icon-btn" data-action="edit" data-id="${escapeHtml(movie.id)}" title="Bearbeiten" aria-label="Bearbeiten">
                     <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
                   </button>
@@ -2548,23 +3377,44 @@
       function incrementWatch(id) {
         const m = state.movies.find((x) => x.id === id);
         if (!m) return;
+        const wasUnwatched = m.watchCount === 0;
         const now = new Date().toISOString();
         m.watchCount += 1;
         m.watchedDates.push(now);
         m.updatedAt = now;
+
+        let adv = null;
+        if (wasUnwatched) {
+          adv = advanceSeriesOnWatch(m, now);
+        }
+
         render();
-        showToast(`„${m.title}“ — ${m.watchCount}× geschaut`);
-        persistAndSync(`${USERS[state.currentUser].name}: „${m.title}“ geschaut (${m.watchCount}×)`);
+        if (adv && adv.nextMovie) {
+          showToast(`„${m.title}“ gesehen → Neu im Pool: „${adv.nextMovie.title}“`);
+          persistAndSync(`${USERS[state.currentUser].name}: „${m.title}“ geschaut → nächster Teil „${adv.nextMovie.title}“ im Pool`);
+        } else if (adv && adv.completed) {
+          showToast(`🎉 Reihe „${adv.series.name}“ komplett geschaut!`);
+          persistAndSync(`${USERS[state.currentUser].name}: Reihe „${adv.series.name}“ abgeschlossen`);
+        } else {
+          showToast(`„${m.title}“ — ${m.watchCount}× geschaut`);
+          persistAndSync(`${USERS[state.currentUser].name}: „${m.title}“ geschaut (${m.watchCount}×)`);
+        }
       }
 
       function decrementWatch(id) {
         const m = state.movies.find((x) => x.id === id);
         if (!m || m.watchCount <= 0) return;
+        const now = new Date().toISOString();
         m.watchCount -= 1;
         m.watchedDates.pop();
-        m.updatedAt = new Date().toISOString();
+        m.updatedAt = now;
+        const revertedNext = m.watchCount === 0 ? revertSeriesOnUnwatch(m, now) : null;
         render();
-        showToast(m.watchCount === 0 ? `„${m.title}“ wieder offen` : `„${m.title}“ — ${m.watchCount}× geschaut`);
+        if (revertedNext) {
+          showToast(`„${m.title}“ wieder im Pool („${revertedNext}“ zurückgestellt)`);
+        } else {
+          showToast(m.watchCount === 0 ? `„${m.title}“ wieder offen` : `„${m.title}“ — ${m.watchCount}× geschaut`);
+        }
         persistAndSync(`${USERS[state.currentUser].name}: Zähler für „${m.title}“ auf ${m.watchCount}×`);
       }
 
@@ -2596,14 +3446,37 @@
 
       function findDuplicateMovie(title, year = null, ignoreId = '', imdbId = '', externalId = '') {
         const key = normalizeTitleKey(title);
-        return state.movies.find((m) => {
+        const direct = state.movies.find((m) => {
           if (ignoreId && m.id === ignoreId) return false;
           if (imdbId && m.imdbId && m.imdbId.toLowerCase() === imdbId.toLowerCase()) return true;
           if (externalId && m.externalId && m.externalId === externalId) return true;
           if (!key || normalizeTitleKey(m.title) !== key) return false;
           if (year && m.year && Math.abs(Number(year) - Number(m.year)) > 2) return false;
           return true;
-        }) || null;
+        });
+        if (direct) return direct;
+
+        // Also check queued items inside active series so future parts aren't duplicated
+        for (const s of state.series) {
+          const hit = s.items.find((it) => {
+            if (it.status === 'skipped') return false;
+            if (imdbId && it.imdbId && it.imdbId.toLowerCase() === imdbId.toLowerCase()) return true;
+            if (externalId && it.externalId && it.externalId === externalId) return true;
+            if (!key || normalizeTitleKey(it.title) !== key) return false;
+            if (year && it.year && Math.abs(Number(year) - Number(it.year)) > 2) return false;
+            return true;
+          });
+          if (hit) {
+            return {
+              title: hit.title,
+              year: hit.year,
+              addedBy: s.addedBy,
+              watchCount: hit.status === 'watched' ? 1 : 0,
+              queuedInSeries: s.name
+            };
+          }
+        }
+        return null;
       }
 
       function mapGenreLabelsToGerman(rawLabels) {
@@ -2668,7 +3541,7 @@
         qids = Array.from(new Set(qids)).filter((id) => /^Q\d+$/.test(id)).slice(0, 10);
         if (!qids.length) return [];
 
-        const entData = await fetchWikidataJson(`${apiBase}?action=wbgetentities&ids=${encodeURIComponent(qids.join('|'))}&props=labels|descriptions|claims|sitelinks&languages=de|en&format=json&origin=*`);
+        const entData = await fetchWikidataJson(`${apiBase}?action=wbgetentities&ids=${encodeURIComponent(qids.join('|'))}&props=labels|descriptions|claims|sitelinks&languages=de|mul|en&format=json&origin=*`);
         const entities = entData.entities || {};
 
         // Keep only entities with an IMDb title ID (tt...)
@@ -2699,9 +3572,9 @@
         if (labelIdsToResolve.size > 0) {
           try {
             const idsStr = Array.from(labelIdsToResolve).slice(0, 45).join('|');
-            const lData = await fetchWikidataJson(`${apiBase}?action=wbgetentities&ids=${encodeURIComponent(idsStr)}&props=labels&languages=de|en&format=json&origin=*`);
+            const lData = await fetchWikidataJson(`${apiBase}?action=wbgetentities&ids=${encodeURIComponent(idsStr)}&props=labels&languages=de|mul|en&format=json&origin=*`);
             Object.entries(lData.entities || {}).forEach(([id, obj]) => {
-              const val = obj.labels?.de?.value || obj.labels?.en?.value || '';
+              const val = obj.labels?.de?.value || obj.labels?.mul?.value || obj.labels?.en?.value || '';
               if (val) wdLabelCache.set(id, val);
             });
           } catch (_) {}
@@ -2709,7 +3582,9 @@
         const resolvedLabels = Object.fromEntries(wdLabelCache.entries());
 
         return filmEntities.slice(0, 6).map(({ qid, ent, imdbId, genreIds, dirId }) => {
-          const title = ent.labels?.de?.value || ent.labels?.en?.value || qid;
+          const deWikiTitle = ent.sitelinks?.dewiki?.title || '';
+          const deWikiClean = deWikiTitle ? deWikiTitle.replace(/\s*\([^)]*\)\s*$/, '').trim() : '';
+          const title = ent.labels?.de?.value || ent.labels?.mul?.value || ent.labels?.en?.value || deWikiClean || qid;
           const desc = ent.descriptions?.de?.value || ent.descriptions?.en?.value || '';
 
           // Publication year from P577
@@ -2732,7 +3607,6 @@
           const rawGenres = genreIds.map((id) => resolvedLabels[id]).filter(Boolean);
           const genres = mapGenreLabelsToGerman(rawGenres);
           const director = dirId ? (resolvedLabels[dirId] || '') : '';
-          const deWikiTitle = ent.sitelinks?.dewiki?.title || '';
 
           return {
             externalId: `wd:${qid}`,
@@ -3000,9 +3874,14 @@
       function showDuplicateBanner(dup) {
         if (!dup || state.duplicateAllowed) { els.dupBanner.classList.add('hidden'); return; }
         const who = USERS[dup.addedBy]?.name || 'euch';
-        const watchInfo = dup.watchCount === 0 ? 'noch offen' : `schon ${dup.watchCount}× geschaut`;
         els.dupBannerTitle.textContent = 'Glück gehabt, der ist schon drauf!';
-        els.dupBannerSub.textContent = `„${dup.title}“${dup.year ? ` (${dup.year})` : ''} wurde bereits von ${who} eingetragen (${watchInfo}).`;
+        if (dup.queuedInSeries) {
+          const stText = dup.watchCount > 0 ? 'bereits geschaut' : 'in der Warteschlange';
+          els.dupBannerSub.textContent = `„${dup.title}“${dup.year ? ` (${dup.year})` : ''} ist bereits Teil der Reihe „${dup.queuedInSeries}“ von ${who} (${stText}).`;
+        } else {
+          const watchInfo = dup.watchCount === 0 ? 'noch offen' : `schon ${dup.watchCount}× geschaut`;
+          els.dupBannerSub.textContent = `„${dup.title}“${dup.year ? ` (${dup.year})` : ''} wurde bereits von ${who} eingetragen (${watchInfo}).`;
+        }
         els.dupBanner.classList.remove('hidden');
       }
 
@@ -3128,7 +4007,7 @@
 
         state.movies.unshift({
           id: generateId(), title, year, genres, addedBy: state.currentUser, note,
-          ...state.modalMeta, watchCount: 0, watchedDates: [], createdAt: now, updatedAt: now
+          ...state.modalMeta, seriesId: '', watchCount: 0, watchedDates: [], createdAt: now, updatedAt: now
         });
         state.activeTab = 'movies';
         closeMovieModal();
@@ -3139,13 +4018,531 @@
 
       function deleteMovie(id) {
         const m = state.movies.find((x) => x.id === id);
-        if (!m || !confirm(`„${m.title}“ wirklich löschen?`)) return;
+        if (!m) return;
+        const sInfo = getMovieSeriesInfo(m);
+        const now = new Date().toISOString();
+
+        if (sInfo && m.watchCount === 0 && sInfo.pendingCount > 0) {
+          const msg = `„${m.title}“ ist der aktuell aktive Film der Reihe „${sInfo.series.name}“ (noch ${sInfo.pendingCount} weitere in Warteschlange).\n\nOK = Komplette Reihe aus dem offenen Pool entfernen (bereits gesehene Teile bleiben erhalten).\nAbbrechen = Nichts löschen (Tipp: Klicke auf das Reihen-Badge, um einzelne Teile anzupassen).`;
+          if (!confirm(msg)) return;
+          state.movies = state.movies.filter((x) => x.id !== id);
+          state.deletedIds[id] = now;
+          state.series = state.series.filter((s) => s.id !== sInfo.series.id);
+          state.deletedSeriesIds[sInfo.series.id] = now;
+          state.movies.forEach((om) => { if (om.seriesId === sInfo.series.id) { om.seriesId = ''; om.updatedAt = now; } });
+          if (state.spotlight.movieId === id) state.spotlight.movieId = null;
+          render();
+          showToast(`Reihe „${sInfo.series.name}“ entfernt`);
+          persistAndSync(`${USERS[state.currentUser].name} hat Reihe „${sInfo.series.name}“ entfernt`);
+          return;
+        }
+
+        if (!confirm(`„${m.title}“ wirklich löschen?`)) return;
         state.movies = state.movies.filter((x) => x.id !== id);
-        state.deletedIds[id] = new Date().toISOString();
+        state.deletedIds[id] = now;
+        if (sInfo) {
+          const s = sInfo.series;
+          const it = s.items.find((x) => x.movieId === id);
+          if (it) { it.movieId = ''; it.status = 'skipped'; }
+          s.updatedAt = now;
+        }
         if (state.spotlight.movieId === id) state.spotlight.movieId = null;
         render();
         showToast(`„${m.title}“ gelöscht`);
         persistAndSync(`${USERS[state.currentUser].name} hat „${m.title}“ gelöscht`);
+      }
+
+      // ================= SERIES / STUDIO GHIBLI MODAL CONTROLLER =================
+      function setSeriesModalMode(mode) {
+        state.seriesModal.mode = mode === 'random' ? 'random' : 'sequential';
+        document.querySelectorAll('[data-series-mode]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.seriesMode === state.seriesModal.mode);
+        });
+      }
+
+      function renderSeriesModalGenres() {
+        els.seriesGenreOptions.innerHTML = getAllGenres().map((g) => {
+          const sel = state.seriesModal.selectedGenres.has(g);
+          return `<button type="button" class="genre-option ${sel ? 'selected' : ''}" data-series-genre="${escapeHtml(g)}" aria-pressed="${sel}">${escapeHtml(g)}</button>`;
+        }).join('');
+      }
+
+      function ensureSingleActiveSeriesModalItem() {
+        const items = state.seriesModal.items;
+        let foundActive = false;
+        items.forEach((it) => {
+          if (it.status === 'active') {
+            if (!foundActive) foundActive = true;
+            else it.status = 'pending';
+          }
+        });
+        if (!foundActive) {
+          const firstPending = items.find((it) => it.status === 'pending');
+          if (firstPending) firstPending.status = 'active';
+        }
+      }
+
+      function renderSeriesModalItems() {
+        const items = state.seriesModal.items;
+        els.seriesItemsCount.textContent = String(items.length);
+        if (!items.length) {
+          els.seriesItemsList.innerHTML = `<div style="padding:14px;text-align:center;color:var(--text-muted);font-size:0.81rem;">Wähle oben eine Reihe (z. B. Studio Ghibli oder Herr der Ringe) oder füge unten die Teile hinzu.</div>`;
+          return;
+        }
+        els.seriesItemsList.innerHTML = items.map((it, idx) => {
+          const stLabel = it.status === 'active'
+            ? '● Im Pool'
+            : it.status === 'pending'
+              ? '⏳ Wartet'
+              : it.status === 'watched'
+                ? '✓ Geschaut'
+                : '✓ Überspringen';
+          const rowCls = it.status === 'active' ? 'is-active' : (it.status === 'skipped' || it.status === 'watched') ? 'is-skipped' : '';
+          return `
+            <div class="series-item-row ${rowCls}" data-sidx="${idx}">
+              <span class="series-item-idx">${idx + 1}.</span>
+              <div class="series-item-title" title="${escapeHtml(it.title)}">
+                ${escapeHtml(it.title)}${it.year ? `<span class="series-item-year">(${it.year})</span>` : ''}
+              </div>
+              <button type="button" class="series-status-btn" data-saction="cycle-status" data-sidx="${idx}" data-st="${escapeHtml(it.status)}" title="Klicken zum Umschalten (Im Pool / Wartet / Überspringen)">
+                ${stLabel}
+              </button>
+              <button type="button" class="series-mini-btn" data-saction="up" data-sidx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Nach oben">↑</button>
+              <button type="button" class="series-mini-btn" data-saction="down" data-sidx="${idx}" ${idx === items.length - 1 ? 'disabled' : ''} title="Nach unten">↓</button>
+              <button type="button" class="series-mini-btn" data-saction="remove" data-sidx="${idx}" title="Entfernen">×</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function findExistingMovieMatch(item) {
+        const key = normalizeTitleKey(item.title);
+        const imdb = (item.imdbId || '').toLowerCase();
+        return state.movies.find((m) =>
+          (imdb && m.imdbId && m.imdbId.toLowerCase() === imdb) ||
+          (key && normalizeTitleKey(m.title) === key)
+        ) || null;
+      }
+
+      function loadPresetIntoSeriesModal(presetKey, sourceMovie = null) {
+        const preset = SERIES_PRESETS[presetKey];
+        if (!preset) return;
+        els.seriesNameInput.value = preset.name;
+        setSeriesModalMode(preset.defaultMode || 'sequential');
+        state.seriesModal.selectedGenres = new Set(preset.genres || ['Abenteuer']);
+        renderSeriesModalGenres();
+
+        const srcIdx = sourceMovie
+          ? preset.items.findIndex((it) =>
+              (sourceMovie.imdbId && it.imdbId && it.imdbId.toLowerCase() === sourceMovie.imdbId.toLowerCase()) ||
+              normalizeTitleKey(it.title) === normalizeTitleKey(sourceMovie.title)
+            )
+          : -1;
+
+        let activeAssigned = false;
+        state.seriesModal.items = preset.items.map((raw, idx) => {
+          const existing = (sourceMovie && idx === srcIdx) ? sourceMovie : findExistingMovieMatch(raw);
+          let status = 'pending';
+          let movieId = '';
+          if (existing && existing.watchCount > 0) {
+            status = 'watched';
+            movieId = existing.id;
+          } else if (sourceMovie && idx === srcIdx) {
+            status = 'active';
+            movieId = sourceMovie.id;
+            activeAssigned = true;
+          } else if (!preset.isCollection && srcIdx > 0 && idx < srcIdx) {
+            // If user explicitly added e.g. Part 3 of a sequential series, mark earlier parts skipped by default (changeable with 1 tap)
+            status = 'skipped';
+          }
+          return normalizeSeriesItem({
+            ...raw,
+            posterUrl: existing?.posterUrl || '',
+            overview: existing?.overview || '',
+            externalId: existing?.externalId || '',
+            status,
+            movieId
+          });
+        });
+
+        if (!activeAssigned) {
+          // Prefer any already-open movie from state.movies if one exists, otherwise first pending
+          const openExistingItem = state.seriesModal.items.find((it) => {
+            if (it.status !== 'pending') return false;
+            const ex = findExistingMovieMatch(it);
+            if (ex && ex.watchCount === 0) { it.movieId = ex.id; return true; }
+            return false;
+          });
+          if (openExistingItem) openExistingItem.status = 'active';
+          else ensureSingleActiveSeriesModalItem();
+        }
+        els.seriesFormError.textContent = '';
+        renderSeriesModalItems();
+      }
+
+      function openSeriesModal({ seriesId = '', sourceMovieId = '', presetKey = '' } = {}) {
+        const existingSeries = seriesId ? state.series.find((s) => s.id === seriesId) : null;
+        const sourceMovie = sourceMovieId ? state.movies.find((m) => m.id === sourceMovieId) : null;
+
+        els.seriesEditId.value = existingSeries ? existingSeries.id : '';
+        els.seriesSourceMovieId.value = sourceMovie ? sourceMovie.id : '';
+        els.seriesMorePresets.value = '';
+        els.seriesAddTitle.value = '';
+        els.seriesAddYear.value = '';
+        els.seriesFormError.textContent = '';
+
+        const authorId = existingSeries ? existingSeries.addedBy : sourceMovie ? sourceMovie.addedBy : state.currentUser;
+        const author = USERS[authorId] || USERS.laura;
+        els.seriesModalAuthorBadge.className = `author-badge ${author.id}`;
+        els.seriesModalAuthorBadge.innerHTML = `<span class="author-dot" aria-hidden="true"></span>${escapeHtml(author.name)}`;
+
+        state.seriesModal.sourceExternalId = sourceMovie?.externalId || '';
+        const hasWd = Boolean(sourceMovie && (sourceMovie.externalId?.startsWith('wd:Q') || sourceMovie.imdbId));
+        els.btnSeriesDetectWd.classList.toggle('hidden', Boolean(existingSeries) || !hasWd);
+
+        if (existingSeries) {
+          els.seriesModalTitle.textContent = `Reihe verwalten: ${existingSeries.name}`;
+          els.seriesPresetBar.classList.add('hidden');
+          els.btnDeleteSeries.classList.remove('hidden');
+          els.btnSaveSeries.textContent = 'Änderungen speichern';
+          els.seriesNameInput.value = existingSeries.name;
+          setSeriesModalMode(existingSeries.mode);
+          state.seriesModal.selectedGenres = new Set(existingSeries.genres);
+          state.seriesModal.items = existingSeries.items.map((it) => ({ ...it, genres: [...(it.genres || [])] }));
+          renderSeriesModalGenres();
+          renderSeriesModalItems();
+        } else {
+          els.seriesModalTitle.textContent = 'Filmreihe / Studio Ghibli';
+          els.seriesPresetBar.classList.remove('hidden');
+          els.btnDeleteSeries.classList.add('hidden');
+          els.btnSaveSeries.textContent = 'Reihe aktivieren';
+
+          if (presetKey && SERIES_PRESETS[presetKey]) {
+            loadPresetIntoSeriesModal(presetKey, sourceMovie);
+          } else if (sourceMovie) {
+            const autoMatch = findMatchingPresetForMovie(sourceMovie);
+            if (autoMatch) {
+              loadPresetIntoSeriesModal(autoMatch.presetKey, sourceMovie);
+            } else {
+              const cleanBaseName = sourceMovie.title.split(/[:–—-]/)[0].replace(/\s+\d+$/, '').trim() || sourceMovie.title;
+              els.seriesNameInput.value = cleanBaseName;
+              setSeriesModalMode('sequential');
+              state.seriesModal.selectedGenres = new Set(sourceMovie.genres);
+              state.seriesModal.items = [
+                normalizeSeriesItem({
+                  title: sourceMovie.title,
+                  year: sourceMovie.year,
+                  genres: sourceMovie.genres,
+                  runtimeMin: sourceMovie.runtimeMin,
+                  director: sourceMovie.director,
+                  imdbId: sourceMovie.imdbId,
+                  externalId: sourceMovie.externalId,
+                  posterUrl: sourceMovie.posterUrl,
+                  overview: sourceMovie.overview,
+                  status: 'active',
+                  movieId: sourceMovie.id
+                })
+              ];
+              renderSeriesModalGenres();
+              renderSeriesModalItems();
+            }
+          } else {
+            // Default to Studio Ghibli / empty selection ready for 1-click preset
+            els.seriesNameInput.value = '';
+            setSeriesModalMode('sequential');
+            state.seriesModal.selectedGenres = new Set();
+            state.seriesModal.items = [];
+            renderSeriesModalGenres();
+            renderSeriesModalItems();
+          }
+        }
+
+        els.seriesModalBackdrop.classList.remove('hidden');
+        const mEl = els.seriesModalBackdrop.querySelector('.modal');
+        if (mEl) mEl.scrollTop = 0;
+      }
+
+      const closeSeriesModal = () => els.seriesModalBackdrop.classList.add('hidden');
+
+      async function detectWikidataSeriesForSource() {
+        const srcId = els.seriesSourceMovieId.value;
+        const srcMovie = srcId ? state.movies.find((m) => m.id === srcId) : null;
+        if (!srcMovie) return;
+        const apiBase = state.lookup.wikidataOverride || 'https://www.wikidata.org/w/api.php';
+        els.btnSeriesDetectWd.disabled = true;
+        els.btnSeriesDetectWd.textContent = 'Suche Reihe…';
+        els.seriesFormError.textContent = '';
+
+        try {
+          let qid = srcMovie.externalId?.startsWith('wd:Q') ? srcMovie.externalId.slice(3) : '';
+          if (!qid && srcMovie.imdbId) {
+            const d = await fetchWikidataJson(`${apiBase}?action=query&list=search&srsearch=${encodeURIComponent(`haswbstatement:P345=${srcMovie.imdbId}`)}&srnamespace=0&srlimit=2&format=json&origin=*`);
+            qid = d.query?.search?.[0]?.title || '';
+          }
+          if (!qid) throw new Error('Keine Filmreihe in Wikidata gefunden — bitte Teile unten manuell ergänzen.');
+
+          const entData = await fetchWikidataJson(`${apiBase}?action=wbgetentities&ids=${encodeURIComponent(qid)}&props=claims|labels&languages=de|mul|en&format=json&origin=*`);
+          const seriesQid = entData.entities?.[qid]?.claims?.P179?.[0]?.mainsnak?.datavalue?.value?.id || '';
+          if (!seriesQid) throw new Error('Für diesen Film ist keine feste Reihe hinterlegt — füge die Teile unten per „+ Teil“ hinzu.');
+
+          const [sEnt, membersSearch] = await Promise.all([
+            fetchWikidataJson(`${apiBase}?action=wbgetentities&ids=${encodeURIComponent(seriesQid)}&props=labels&languages=de|mul|en&format=json&origin=*`),
+            fetchWikidataJson(`${apiBase}?action=query&list=search&srsearch=${encodeURIComponent(`haswbstatement:P179=${seriesQid} haswbstatement:P345`)}&srnamespace=0&srlimit=20&format=json&origin=*`)
+          ]);
+          const seriesLabel = sEnt.entities?.[seriesQid]?.labels?.de?.value || sEnt.entities?.[seriesQid]?.labels?.mul?.value || sEnt.entities?.[seriesQid]?.labels?.en?.value || '';
+          if (seriesLabel) els.seriesNameInput.value = seriesLabel.replace(/\s*\(Filmreihe\)\s*$/i, '');
+
+          const memberQids = (membersSearch.query?.search || []).map((x) => x.title).filter((x) => /^Q\d+$/.test(x)).slice(0, 18);
+          if (!memberQids.length) throw new Error('Keine weiteren Teile gefunden.');
+
+          const mEnts = await fetchWikidataJson(`${apiBase}?action=wbgetentities&ids=${encodeURIComponent(memberQids.join('|'))}&props=labels|claims|sitelinks&languages=de|mul|en&format=json&origin=*`);
+          const parsed = [];
+          memberQids.forEach((mq) => {
+            const e = mEnts.entities?.[mq];
+            if (!e || !e.claims) return;
+            const imdb = e.claims.P345?.[0]?.mainsnak?.datavalue?.value;
+            if (!imdb || !/^tt\d+/i.test(String(imdb))) return;
+            const deWiki = e.sitelinks?.dewiki?.title || '';
+            const title = e.labels?.de?.value || e.labels?.mul?.value || e.labels?.en?.value || deWiki.replace(/\s*\([^)]*\)\s*$/, '') || mq;
+            const dates = (e.claims.P577 || []).map((c) => Number(String(c.mainsnak?.datavalue?.value?.time || '').replace(/^\+/, '').slice(0, 4))).filter((y) => y >= 1900 && y <= 2035);
+            const year = dates.length ? Math.min(...dates) : null;
+            const dur = e.claims.P2047?.[0]?.mainsnak?.datavalue?.value?.amount;
+            const runtimeMin = dur && Math.round(Math.abs(Number(dur))) >= 15 ? Math.round(Math.abs(Number(dur))) : null;
+            parsed.push({ title, year, imdbId: String(imdb).toLowerCase(), externalId: `wd:${mq}`, runtimeMin });
+          });
+
+          parsed.sort((a, b) => (a.year || 9999) - (b.year || 9999));
+          if (parsed.length < 2) throw new Error('Weniger als 2 Teile gefunden — füge weitere Teile unten manuell hinzu.');
+
+          state.seriesModal.items = parsed.map((p) => {
+            const isSrc = (srcMovie.imdbId && p.imdbId === srcMovie.imdbId) || normalizeTitleKey(p.title) === normalizeTitleKey(srcMovie.title);
+            const ex = isSrc ? srcMovie : findExistingMovieMatch(p);
+            const status = ex && ex.watchCount > 0 ? 'watched' : isSrc ? 'active' : 'pending';
+            return normalizeSeriesItem({
+              ...p,
+              genres: srcMovie.genres,
+              director: isSrc ? srcMovie.director : '',
+              posterUrl: ex?.posterUrl || '',
+              overview: ex?.overview || '',
+              status,
+              movieId: ex ? ex.id : ''
+            });
+          });
+          ensureSingleActiveSeriesModalItem();
+          renderSeriesModalItems();
+          showToast(`${parsed.length} Teile aus Datenbank geladen!`);
+        } catch (err) {
+          els.seriesFormError.textContent = err.message || 'Konnte Reihe nicht automatisch laden.';
+        } finally {
+          els.btnSeriesDetectWd.disabled = false;
+          els.btnSeriesDetectWd.textContent = 'Aus Datenbank erkennen';
+        }
+      }
+
+      async function addManualSeriesItem() {
+        const raw = els.seriesAddTitle.value.trim();
+        const yearVal = els.seriesAddYear.value.trim() ? Number(els.seriesAddYear.value.trim()) : null;
+        if (!raw) { els.seriesAddTitle.focus(); return; }
+
+        let newItem = { title: raw, year: yearVal, imdbId: extractImdbId(raw) };
+        if (newItem.imdbId) {
+          els.btnSeriesAddItem.disabled = true;
+          try {
+            const hits = state.omdbKey ? await searchOmdbMovies(newItem.imdbId) : await searchWikidataMovies(newItem.imdbId);
+            if (hits && hits[0]) {
+              newItem = {
+                title: hits[0].title,
+                year: hits[0].year || yearVal,
+                imdbId: hits[0].imdbId || newItem.imdbId,
+                externalId: hits[0].externalId || '',
+                runtimeMin: hits[0].runtimeMin || null,
+                director: hits[0].director || '',
+                genres: hits[0].genres || []
+              };
+            }
+          } catch (_) {}
+          els.btnSeriesAddItem.disabled = false;
+        }
+
+        const hasActive = state.seriesModal.items.some((it) => it.status === 'active');
+        state.seriesModal.items.push(normalizeSeriesItem({
+          ...newItem,
+          status: hasActive ? 'pending' : 'active'
+        }));
+        els.seriesAddTitle.value = '';
+        els.seriesAddYear.value = '';
+        renderSeriesModalItems();
+      }
+
+      function handleSeriesItemsClick(e) {
+        const btn = e.target.closest('[data-saction]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.sidx);
+        const action = btn.dataset.saction;
+        const items = state.seriesModal.items;
+        const item = items[idx];
+        if (!item) return;
+
+        if (action === 'cycle-status') {
+          // If watched in state.movies (watchCount > 0), keep as watched unless user wants to re-queue
+          if (item.status === 'pending') {
+            items.forEach((it) => { if (it.status === 'active') it.status = 'pending'; });
+            item.status = 'active';
+          } else if (item.status === 'active') {
+            item.status = 'skipped';
+            const nextPending = items.find((it, i) => i !== idx && it.status === 'pending');
+            if (nextPending) nextPending.status = 'active';
+          } else {
+            // skipped or watched -> pending (or active if none active)
+            const anyActive = items.some((it) => it.status === 'active');
+            item.status = anyActive ? 'pending' : 'active';
+          }
+          renderSeriesModalItems();
+        } else if (action === 'up' && idx > 0) {
+          [items[idx - 1], items[idx]] = [items[idx], items[idx - 1]];
+          renderSeriesModalItems();
+        } else if (action === 'down' && idx < items.length - 1) {
+          [items[idx + 1], items[idx]] = [items[idx], items[idx + 1]];
+          renderSeriesModalItems();
+        } else if (action === 'remove') {
+          items.splice(idx, 1);
+          ensureSingleActiveSeriesModalItem();
+          renderSeriesModalItems();
+        }
+      }
+
+      function handleSeriesFormSubmit(e) {
+        e.preventDefault();
+        const name = els.seriesNameInput.value.trim();
+        if (!name) { els.seriesFormError.textContent = 'Bitte einen Namen für die Reihe eingeben.'; els.seriesNameInput.focus(); return; }
+        if (state.seriesModal.items.length < 2) {
+          els.seriesFormError.textContent = 'Eine Reihe sollte mindestens 2 Filme enthalten.';
+          return;
+        }
+        if (!state.seriesModal.selectedGenres.size) {
+          els.seriesFormError.textContent = 'Bitte mindestens ein Genre für die Reihe auswählen.';
+          return;
+        }
+
+        ensureSingleActiveSeriesModalItem();
+        const now = new Date().toISOString();
+        const editId = els.seriesEditId.value;
+        const sourceMovieId = els.seriesSourceMovieId.value;
+        const sourceMovie = sourceMovieId ? state.movies.find((m) => m.id === sourceMovieId) : null;
+        const existingSeries = editId ? state.series.find((s) => s.id === editId) : null;
+
+        const seriesId = existingSeries ? existingSeries.id : generateId();
+        const addedBy = existingSeries ? existingSeries.addedBy : sourceMovie ? sourceMovie.addedBy : state.currentUser;
+        const genres = [...state.seriesModal.selectedGenres];
+        const items = state.seriesModal.items.map((it) => normalizeSeriesItem({ ...it }));
+
+        // Reconcile movies list so EXACTLY the 'active' item is in the open pool (watchCount === 0) for this series
+        let activeMovieId = '';
+        const activeItem = items.find((it) => it.status === 'active');
+
+        // Any open movies previously linked to this series (or matching non-active items of this series) get cleaned from open pool so only 1 is in pool
+        items.forEach((it) => {
+          const matched = (it.movieId && state.movies.find((m) => m.id === it.movieId)) || findExistingMovieMatch(it);
+          if (!matched) return;
+          if (matched.watchCount > 0) {
+            matched.seriesId = seriesId;
+            matched.updatedAt = now;
+            it.movieId = matched.id;
+            if (it.status !== 'active') it.status = 'watched';
+          } else if (activeItem && it.key === activeItem.key) {
+            matched.seriesId = seriesId;
+            matched.updatedAt = now;
+            it.movieId = matched.id;
+            activeMovieId = matched.id;
+          } else {
+            // Remove extra open duplicate of another part in this series so only 1 film of the series sits in the open pool!
+            state.movies = state.movies.filter((m) => m.id !== matched.id);
+            state.deletedIds[matched.id] = now;
+            if (state.spotlight.movieId === matched.id) state.spotlight.movieId = null;
+            it.movieId = '';
+          }
+        });
+
+        // Also remove any stale open movie that had seriesId === seriesId but is no longer the active item
+        state.movies.slice().forEach((m) => {
+          if (m.seriesId === seriesId && m.watchCount === 0 && m.id !== activeMovieId) {
+            state.movies = state.movies.filter((x) => x.id !== m.id);
+            state.deletedIds[m.id] = now;
+            if (state.spotlight.movieId === m.id) state.spotlight.movieId = null;
+          }
+        });
+
+        // If the active item doesn't have an open movie in state.movies yet, spawn it now!
+        if (activeItem && !activeMovieId) {
+          const itemGenres = activeItem.genres && activeItem.genres.length ? [...activeItem.genres] : [...genres];
+          const spawned = normalizeMovie({
+            id: generateId(),
+            title: activeItem.title,
+            year: activeItem.year || null,
+            genres: itemGenres,
+            addedBy,
+            note: '',
+            posterUrl: activeItem.posterUrl || '',
+            runtimeMin: activeItem.runtimeMin || null,
+            director: activeItem.director || '',
+            rating: null,
+            overview: activeItem.overview || '',
+            imdbId: activeItem.imdbId || '',
+            externalId: activeItem.externalId || '',
+            seriesId,
+            watchCount: 0,
+            watchedDates: [],
+            createdAt: now,
+            updatedAt: now
+          });
+          state.movies.unshift(spawned);
+          activeItem.movieId = spawned.id;
+          activeMovieId = spawned.id;
+          setTimeout(() => enrichMovieFromWikipediaQuietly(spawned.id), 50);
+        }
+
+        const seriesRecord = normalizeSeries({
+          id: seriesId,
+          name,
+          mode: state.seriesModal.mode,
+          addedBy,
+          genres,
+          activeMovieId,
+          items,
+          createdAt: existingSeries ? existingSeries.createdAt : now,
+          updatedAt: now
+        });
+
+        if (existingSeries) {
+          const idx = state.series.findIndex((s) => s.id === seriesId);
+          if (idx >= 0) state.series[idx] = seriesRecord;
+        } else {
+          state.series.unshift(seriesRecord);
+        }
+
+        state.activeTab = 'movies';
+        closeSeriesModal();
+        render();
+        const activeTitle = activeItem ? activeItem.title : name;
+        showToast(existingSeries ? `Reihe „${name}“ aktualisiert` : `Reihe „${name}“ aktiv — „${activeTitle}“ im Pool!`);
+        persistAndSync(`${USERS[state.currentUser].name}: Reihe „${name}“ ${existingSeries ? 'aktualisiert' : 'eingerichtet'}`);
+      }
+
+      function dissolveSeries() {
+        const editId = els.seriesEditId.value;
+        const s = editId ? state.series.find((x) => x.id === editId) : null;
+        if (!s) return;
+        if (!confirm(`Reihe „${s.name}“ auflösen?\n\nDer aktuell im Pool liegende Film und bereits gesehene Filme bleiben als normale Einzelfilme erhalten; nur die Warteschlange wird entfernt.`)) return;
+        const now = new Date().toISOString();
+        state.series = state.series.filter((x) => x.id !== editId);
+        state.deletedSeriesIds[editId] = now;
+        state.movies.forEach((m) => {
+          if (m.seriesId === editId) { m.seriesId = ''; m.updatedAt = now; }
+        });
+        closeSeriesModal();
+        render();
+        showToast(`Reihe „${s.name}“ aufgelöst`);
+        persistAndSync(`${USERS[state.currentUser].name} hat Reihe „${s.name}“ aufgelöst`);
       }
 
       // ================= YOUTUBE MODULE (SEPARATED, NO WATCHED TAB) =================
@@ -3513,7 +4910,191 @@
         persistAndSync(`${USERS[state.currentUser].name} hat YouTube-Video „${title}“ eingetragen`);
       }
 
+      // ================= ENCRYPTED SYNC-PASSWORT VAULT =================
+      async function loadRemoteVault() {
+        const url = state.lookup.vaultOverride || `./vault.json?t=${Date.now()}`;
+        try {
+          const r = await fetch(url, { cache: 'no-store' });
+          if (!r.ok) return;
+          const v = await r.json();
+          if (v && v.ct && v.salt && v.iv) {
+            state.vault.available = true;
+            state.vault.data = v;
+            renderSyncStatus();
+          }
+        } catch (_) {}
+      }
+
+      async function unlockWithVaultPassword(rawPassword, msgEl, btnEl) {
+        const password = String(rawPassword || '').trim();
+        if (!password) {
+          msgEl.style.color = 'var(--danger)';
+          msgEl.textContent = 'Bitte Sync-Passwort eingeben.';
+          return;
+        }
+        if (!state.vault.available || !state.vault.data) {
+          await loadRemoteVault();
+        }
+        if (!state.vault.data) {
+          msgEl.style.color = 'var(--danger)';
+          msgEl.textContent = 'Noch kein Sync-Passwort hinterlegt — bitte auf dem ersten Gerät unter Sync festlegen.';
+          return;
+        }
+        btnEl.disabled = true;
+        msgEl.style.color = 'var(--text-secondary)';
+        msgEl.textContent = 'Entschlüsselt & verbindet…';
+        try {
+          const secret = await decryptVaultPayload(state.vault.data, password);
+          if (!secret || !secret.token || !secret.owner || !secret.repo) {
+            throw new Error('Ungültige Tresor-Daten.');
+          }
+          state.gh = {
+            owner: String(secret.owner).trim(),
+            repo: String(secret.repo).trim(),
+            branch: String(secret.branch || 'main').trim(),
+            path: String(secret.path || 'movies.json').trim(),
+            token: String(secret.token).trim(),
+            apiBase: String(secret.apiBase || state.gh.apiBase || DEFAULT_GH.apiBase).replace(/\/+$/, '')
+          };
+          saveGhConfig();
+          if (secret.omdbKey) { state.omdbKey = String(secret.omdbKey).trim(); saveDbKeys(); }
+          if (secret.tmdbKey) { state.tmdbKey = String(secret.tmdbKey).trim(); saveDbKeys(); }
+
+          await pullFromGitHub({ silent: true });
+          msgEl.textContent = '';
+          if (els.authVaultPass) els.authVaultPass.value = '';
+          if (els.modalVaultPass) els.modalVaultPass.value = '';
+          closeSyncModal();
+          render();
+          showToast('Gerät verbunden! Alle Filme geladen.');
+        } catch (err) {
+          msgEl.style.color = 'var(--danger)';
+          msgEl.textContent = err.message || 'Falsches Sync-Passwort.';
+        } finally {
+          btnEl.disabled = false;
+        }
+      }
+
+      async function publishVaultToAppRepo(vaultObj) {
+        const appRepo = `${state.gh.repo}-App`;
+        const vaultApiUrl = `${state.gh.apiBase}/repos/${encodeURIComponent(state.gh.owner)}/${encodeURIComponent(appRepo)}/contents/vault.json`;
+        let existingSha = null;
+        const getRes = await fetch(`${vaultApiUrl}?ref=main`, { method: 'GET', headers: ghHeaders(), cache: 'no-store' });
+        if (getRes.ok) {
+          const d = await getRes.json();
+          existingSha = d.sha || null;
+        } else if (getRes.status === 401 || getRes.status === 403) {
+          return { published: false, reason: 'perm' };
+        }
+
+        const body = {
+          message: 'Update encrypted Sync-Passwort vault',
+          content: utf8ToBase64(JSON.stringify(vaultObj, null, 2) + '\n'),
+          branch: 'main'
+        };
+        if (existingSha) body.sha = existingSha;
+
+        const putRes = await fetch(vaultApiUrl, { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(body) });
+        if (putRes.ok) return { published: true };
+        if (putRes.status === 401 || putRes.status === 403 || putRes.status === 404) {
+          return { published: false, reason: 'perm' };
+        }
+        throw new Error(`GitHub HTTP ${putRes.status}`);
+      }
+
+      async function handleVaultSetupSubmit(e) {
+        e.preventDefault();
+        if (!isGhConfigured()) {
+          els.vaultSetupMsg.style.color = 'var(--danger)';
+          els.vaultSetupMsg.textContent = 'Bitte zuerst unten einmal mit deinem GitHub-Token verbinden.';
+          return;
+        }
+        const pass = els.vaultNewPass.value.trim();
+        if (pass.length < 4) {
+          els.vaultSetupMsg.style.color = 'var(--danger)';
+          els.vaultSetupMsg.textContent = 'Bitte ein Sync-Passwort mit mindestens 4 Zeichen wählen.';
+          els.vaultNewPass.focus();
+          return;
+        }
+
+        els.btnSaveVault.disabled = true;
+        els.vaultFallbackBox.classList.add('hidden');
+        els.vaultSetupMsg.style.color = 'var(--text-secondary)';
+        els.vaultSetupMsg.textContent = 'Verschlüsselt Token (AES-256) & speichert…';
+
+        try {
+          const secretPayload = {
+            owner: state.gh.owner,
+            repo: state.gh.repo,
+            branch: state.gh.branch,
+            path: state.gh.path,
+            token: state.gh.token
+          };
+          if (state.gh.apiBase && state.gh.apiBase !== DEFAULT_GH.apiBase) secretPayload.apiBase = state.gh.apiBase;
+          if (state.omdbKey) secretPayload.omdbKey = state.omdbKey;
+          if (state.tmdbKey) secretPayload.tmdbKey = state.tmdbKey;
+
+          const vaultObj = await encryptVaultPayload(secretPayload, pass);
+          state.vault.lastEncryptedJson = JSON.stringify(vaultObj, null, 2);
+          state.vault.data = vaultObj;
+          state.vault.available = true;
+
+          const pub = await publishVaultToAppRepo(vaultObj);
+          els.vaultNewPass.value = '';
+          syncModalRefreshBoxes();
+          if (pub.published) {
+            els.vaultSetupMsg.style.color = 'var(--ok)';
+            els.vaultSetupMsg.textContent = '✓ Sync-Passwort aktiv! Auf jedem neuen Gerät reicht ab sofort dieses Passwort.';
+            showToast('Sync-Passwort gespeichert!');
+          } else {
+            els.vaultSetupMsg.style.color = 'var(--amber)';
+            els.vaultSetupMsg.textContent = 'Passwort verschlüsselt! Für automatisches Online-Speichern fehlt dem Token noch Zugriff auf Filmliste-App:';
+            els.vaultFallbackBox.classList.remove('hidden');
+          }
+        } catch (err) {
+          els.vaultSetupMsg.style.color = 'var(--danger)';
+          els.vaultSetupMsg.textContent = err.message || 'Fehler beim Speichern des Sync-Passworts.';
+        } finally {
+          els.btnSaveVault.disabled = false;
+        }
+      }
+
+      async function copyEncryptedVaultJson() {
+        if (!state.vault.lastEncryptedJson) return;
+        try {
+          await navigator.clipboard.writeText(state.vault.lastEncryptedJson);
+          showToast('Verschlüsselter Tresor kopiert!');
+        } catch (_) {
+          prompt('Verschlüsselten Tresor kopieren:', state.vault.lastEncryptedJson);
+        }
+      }
+
       // ================= SYNC & OPTIONS MODALS =================
+      function syncModalRefreshBoxes() {
+        const connected = isGhConfigured();
+        els.btnDisconnectSync.classList.toggle('hidden', !connected);
+        els.syncShareBox.classList.toggle('hidden', !connected);
+
+        // Unlock box for unconnected devices when vault is available
+        els.modalVaultUnlockForm.classList.toggle('hidden', connected || !state.vault.available);
+
+        // Setup box for connected devices
+        els.syncVaultSetupBox.classList.toggle('hidden', !connected);
+        els.syncVaultSetupBox.classList.toggle('is-ready', state.vault.available);
+        els.vaultStatusBadge.textContent = state.vault.available ? '✓ Aktiv' : 'Empfohlen';
+
+        // Collapse technical token details when either already connected OR vault unlock is available
+        if (connected || state.vault.available) {
+          els.syncAdvancedDetails.removeAttribute('open');
+          els.syncAdvancedSummary.textContent = connected
+            ? `Erweitert: GitHub-Token Verbindung (${state.gh.owner}/${state.gh.repo})`
+            : 'Erweitert: Stattdessen GitHub-Token manuell eingeben';
+        } else {
+          els.syncAdvancedDetails.setAttribute('open', '');
+          els.syncAdvancedSummary.textContent = 'GitHub-Token Verbindung (Einmalige Basis-Einrichtung)';
+        }
+      }
+
       function openSyncModal() {
         els.ghRepoInput.value = `${state.gh.owner}/${state.gh.repo}`;
         els.ghBranchInput.value = state.gh.branch || 'main';
@@ -3521,9 +5102,10 @@
         els.ghTokenInput.value = state.gh.token || '';
         els.syncFormMsg.className = 'form-error';
         els.syncFormMsg.textContent = '';
-        const connected = isGhConfigured();
-        els.btnDisconnectSync.classList.toggle('hidden', !connected);
-        els.syncShareBox.classList.toggle('hidden', !connected);
+        els.modalVaultMsg.textContent = '';
+        els.vaultSetupMsg.textContent = '';
+        els.vaultFallbackBox.classList.add('hidden');
+        syncModalRefreshBoxes();
         els.syncModalBackdrop.classList.remove('hidden');
       }
       const closeSyncModal = () => els.syncModalBackdrop.classList.add('hidden');
@@ -3563,10 +5145,9 @@
             if (!ok) throw new Error('Konnte movies.json nicht anlegen.');
           }
           render();
-          els.btnDisconnectSync.classList.remove('hidden');
-          els.syncShareBox.classList.remove('hidden');
+          syncModalRefreshBoxes();
           els.syncFormMsg.style.color = 'var(--ok)';
-          els.syncFormMsg.textContent = `Verbunden mit ${state.gh.owner}/${state.gh.repo} (${state.movies.length} Filme).`;
+          els.syncFormMsg.textContent = `Verbunden mit ${state.gh.owner}/${state.gh.repo} (${state.movies.length} Filme). Jetzt oben Sync-Passwort festlegen!`;
           showToast('GitHub-Sync verbunden!');
         } catch (err) {
           state.gh = prevGh;
@@ -3586,6 +5167,7 @@
         saveGhConfig();
         setSyncUi('local', 'Lokal');
         closeSyncModal();
+        render();
         showToast('GitHub-Sync getrennt');
       }
 
@@ -3663,15 +5245,19 @@
             if (!Array.isArray(rawMovies)) throw new Error();
             const movies = rawMovies.map(normalizeMovie).filter(Boolean);
             const videos = Array.isArray(parsed.videos) ? parsed.videos.map(normalizeVideo).filter(Boolean) : [];
-            const replace = confirm(`${movies.length} Filme${videos.length ? ` & ${videos.length} Videos` : ''} gefunden.\n\nOK = Ersetzen · Abbrechen = Zusammenführen`);
+            const series = Array.isArray(parsed.series) ? parsed.series.map(normalizeSeries).filter(Boolean) : [];
+            const replace = confirm(`${movies.length} Filme${series.length ? `, ${series.length} Reihen` : ''}${videos.length ? ` & ${videos.length} Videos` : ''} gefunden.\n\nOK = Ersetzen · Abbrechen = Zusammenführen`);
             if (replace) {
               state.movies = movies; state.deletedIds = {};
               if (Array.isArray(parsed.videos)) { state.videos = videos; state.deletedVideoIds = {}; }
+              if (Array.isArray(parsed.series)) { state.series = series; state.deletedSeriesIds = {}; }
             } else {
               const mIds = new Set(state.movies.map((m) => m.id));
               movies.forEach((m) => { if (!mIds.has(m.id)) state.movies.push(m); });
               const vIds = new Set(state.videos.map((v) => v.id));
               videos.forEach((v) => { if (!vIds.has(v.id)) state.videos.push(v); });
+              const sIds = new Set(state.series.map((s) => s.id));
+              series.forEach((s) => { if (!sIds.has(s.id)) state.series.push(s); });
             }
             closeSettingsModal();
             render();
@@ -3687,10 +5273,12 @@
       }
 
       function clearAllMovies() {
-        if (!confirm('Wirklich alle Filme löschen? (YouTube-Videos bleiben erhalten.)')) return;
+        if (!confirm('Wirklich alle Filme & Filmreihen löschen? (YouTube-Videos bleiben erhalten.)')) return;
         const now = new Date().toISOString();
         state.movies.forEach((m) => { state.deletedIds[m.id] = now; });
+        state.series.forEach((s) => { state.deletedSeriesIds[s.id] = now; });
         state.movies = [];
+        state.series = [];
         state.spotlight.movieId = null;
         closeSettingsModal();
         render();
@@ -3704,6 +5292,11 @@
         els.chooseJan.addEventListener('click', () => selectAuthUser('jan'));
         els.pinForm.addEventListener('submit', handlePinSubmit);
 
+        els.authVaultForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          unlockWithVaultPassword(els.authVaultPass.value, els.authVaultError, els.btnAuthVaultUnlock);
+        });
+
         els.authSyncPill.addEventListener('click', openSyncModal);
         els.btnAuthOpenSync.addEventListener('click', openSyncModal);
         els.headerSyncPill.addEventListener('click', openSyncModal);
@@ -3711,6 +5304,7 @@
 
         els.btnLogout.addEventListener('click', logout);
         els.btnOpenAdd.addEventListener('click', () => openMovieModal());
+        els.btnOpenSeries.addEventListener('click', () => openSeriesModal());
         els.btnOpenAddVideo.addEventListener('click', () => openVideoModal());
         els.btnOpenSettings.addEventListener('click', openSettingsModal);
         els.btnSettingsOpenSync.addEventListener('click', () => { closeSettingsModal(); openSyncModal(); });
@@ -3738,11 +5332,14 @@
         els.movieGrid.addEventListener('click', (e) => {
           const btn = e.target.closest('[data-action]');
           if (!btn) return;
-          const { action, id } = btn.dataset;
+          const { action, id, seriesId, preset } = btn.dataset;
           if (action === 'watch') incrementWatch(id);
           else if (action === 'unwatch') decrementWatch(id);
           else if (action === 'edit') openMovieModal(id);
           else if (action === 'delete') deleteMovie(id);
+          else if (action === 'open-series') openSeriesModal({ seriesId });
+          else if (action === 'suggest-series') openSeriesModal({ sourceMovieId: id, presetKey: preset });
+          else if (action === 'make-series') openSeriesModal({ sourceMovieId: id });
         });
 
         // Movie modal
@@ -3780,6 +5377,38 @@
         els.btnAddCustomGenre.addEventListener('click', addCustomGenre);
         els.customGenreInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addCustomGenre(); } });
         els.movieForm.addEventListener('submit', handleMovieFormSubmit);
+
+        // Series / Studio Ghibli modal
+        els.btnCloseSeriesModal.addEventListener('click', closeSeriesModal);
+        els.btnCancelSeries.addEventListener('click', closeSeriesModal);
+        els.seriesModalBackdrop.addEventListener('click', (e) => { if (e.target === els.seriesModalBackdrop) closeSeriesModal(); });
+        els.seriesPresetBar.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-series-preset]');
+          if (!b) return;
+          const srcMovie = els.seriesSourceMovieId.value ? state.movies.find((m) => m.id === els.seriesSourceMovieId.value) : null;
+          loadPresetIntoSeriesModal(b.dataset.seriesPreset, srcMovie);
+        });
+        els.seriesMorePresets.addEventListener('change', (e) => {
+          if (!e.target.value) return;
+          const srcMovie = els.seriesSourceMovieId.value ? state.movies.find((m) => m.id === els.seriesSourceMovieId.value) : null;
+          loadPresetIntoSeriesModal(e.target.value, srcMovie);
+        });
+        document.querySelectorAll('[data-series-mode]').forEach((b) => {
+          b.addEventListener('click', () => setSeriesModalMode(b.dataset.seriesMode));
+        });
+        els.btnSeriesDetectWd.addEventListener('click', detectWikidataSeriesForSource);
+        els.seriesItemsList.addEventListener('click', handleSeriesItemsClick);
+        els.btnSeriesAddItem.addEventListener('click', addManualSeriesItem);
+        els.seriesAddTitle.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addManualSeriesItem(); } });
+        els.seriesGenreOptions.addEventListener('click', (e) => {
+          const o = e.target.closest('[data-series-genre]');
+          if (!o) return;
+          const g = o.dataset.seriesGenre;
+          state.seriesModal.selectedGenres.has(g) ? state.seriesModal.selectedGenres.delete(g) : state.seriesModal.selectedGenres.add(g);
+          renderSeriesModalGenres();
+        });
+        els.btnDeleteSeries.addEventListener('click', dissolveSeries);
+        els.seriesForm.addEventListener('submit', handleSeriesFormSubmit);
 
         // YouTube view
         els.btnYtResetFilters.addEventListener('click', resetVideoFilters);
@@ -3827,6 +5456,12 @@
         els.btnCloseSyncModal.addEventListener('click', closeSyncModal);
         els.btnCancelSync.addEventListener('click', closeSyncModal);
         els.syncModalBackdrop.addEventListener('click', (e) => { if (e.target === els.syncModalBackdrop) closeSyncModal(); });
+        els.modalVaultUnlockForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          unlockWithVaultPassword(els.modalVaultPass.value, els.modalVaultMsg, els.btnModalVaultUnlock);
+        });
+        els.vaultSetupForm.addEventListener('submit', handleVaultSetupSubmit);
+        els.btnCopyVaultJson.addEventListener('click', copyEncryptedVaultJson);
         els.syncForm.addEventListener('submit', handleSyncFormSubmit);
         els.btnDisconnectSync.addEventListener('click', disconnectSync);
         els.btnCopySyncLink.addEventListener('click', copySyncLink);
@@ -3849,6 +5484,7 @@
 
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
+            if (!els.seriesModalBackdrop.classList.contains('hidden')) closeSeriesModal();
             if (!els.videoModalBackdrop.classList.contains('hidden')) closeVideoModal();
             if (!els.movieModalBackdrop.classList.contains('hidden')) closeMovieModal();
             if (!els.syncModalBackdrop.classList.contains('hidden')) closeSyncModal();
@@ -3862,6 +5498,7 @@
       bindEvents();
       render();
       if (imported) showToast('GitHub-Sync per Link eingerichtet!');
+      loadRemoteVault();
       pullFromGitHub({ silent: true }).catch(() => {});
     })();
   </script>
