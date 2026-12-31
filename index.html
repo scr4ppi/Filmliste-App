@@ -1073,7 +1073,7 @@
       </form>
 
       <form id="auth-vault-form" class="auth-vault-panel hidden" novalidate>
-        <p class="auth-vault-title">Neues Gerät verbinden</p>
+        <p class="auth-vault-title">Gerät mit Sync-Passwort verbinden</p>
         <p class="auth-vault-sub">Einmalig euer Sync-Passwort eingeben — kein GitHub-Token nötig:</p>
         <div class="vault-row">
           <input id="auth-vault-pass" class="text-input" type="password" autocomplete="current-password" placeholder="Sync-Passwort…" aria-label="Sync-Passwort" />
@@ -1082,12 +1082,17 @@
         <p id="auth-vault-error" class="form-error" role="alert" style="margin-top:4px;min-height:0;"></p>
       </form>
 
+      <div id="auth-vault-pending" class="auth-vault-panel hidden">
+        <p class="auth-vault-title">Dieses Gerät ist noch nicht synchronisiert</p>
+        <p class="auth-vault-sub" style="margin-bottom:0;">Öffne die Filmliste kurz auf deinem <strong>Hauptgerät</strong> (wo deine Filme &amp; Reihen schon drin sind) und klicke dort oben auf <strong>„Sync-Passwort festlegen“</strong> — danach erscheint hier automatisch das Passwort-Feld.</p>
+      </div>
+
       <div class="auth-sync-bar">
         <button type="button" id="auth-sync-pill" class="sync-pill" data-sync="local">
           <span class="sync-dot" aria-hidden="true"></span>
           <span id="auth-sync-text">Nur lokal</span>
         </button>
-        <button type="button" id="btn-auth-open-sync" class="btn btn-secondary btn-sm">GitHub-Sync</button>
+        <button type="button" id="btn-auth-open-sync" class="btn btn-secondary btn-sm">Geräte-Sync</button>
       </div>
     </div>
   </section>
@@ -1124,7 +1129,7 @@
         </button>
 
         <div class="sync-group">
-          <button type="button" id="header-sync-pill" class="sync-pill" data-sync="local" title="GitHub-Sync">
+          <button type="button" id="header-sync-pill" class="sync-pill" data-sync="local" title="Geräte-Sync">
             <span class="sync-dot" aria-hidden="true"></span>
             <span id="header-sync-text">Lokal</span>
           </button>
@@ -1144,6 +1149,14 @@
         </button>
       </div>
     </header>
+
+    <div id="vault-setup-banner" class="vault-box hidden" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+      <div>
+        <strong id="vault-banner-title">Sync-Passwort für eure anderen Geräte fehlt noch</strong>
+        <p id="vault-banner-sub" style="margin:2px 0 0;">Lege hier einmal ein kurzes Passwort fest, damit Handy, Laptop &amp; Tablet sofort mitsynchronisieren:</p>
+      </div>
+      <button type="button" id="btn-banner-open-sync" class="btn btn-primary btn-sm">Sync-Passwort festlegen</button>
+    </div>
 
     <main>
       <!-- ================= FILME VIEW ================= -->
@@ -1606,7 +1619,7 @@
         </button>
       </div>
 
-      <!-- 1) Shown on UNCONNECTED devices when vault.json exists -->
+      <!-- 1a) Shown on UNCONNECTED devices when vault.json exists -->
       <form id="modal-vault-unlock-form" class="vault-box hidden" novalidate>
         <div class="vault-box-title">
           <span>Mit Sync-Passwort verbinden</span>
@@ -1618,6 +1631,14 @@
         </div>
         <p id="modal-vault-msg" class="form-error" style="margin-top:5px;min-height:0;"></p>
       </form>
+
+      <!-- 1b) Shown on UNCONNECTED devices when vault.json is not yet set up -->
+      <div id="modal-vault-pending-box" class="vault-box hidden">
+        <div class="vault-box-title">
+          <span>Sync-Passwort noch nicht hinterlegt</span>
+        </div>
+        <p style="margin-bottom:0;">Öffne die App einmal kurz auf deinem <strong>bereits verbundenen Hauptgerät</strong> (wo deine Filme schon drin sind) → klicke dort oben auf <strong>„Sync-Passwort festlegen“</strong>. Danach kannst du dich hier sofort mit eurem Passwort anmelden!</p>
+      </div>
 
       <!-- 2) Shown on CONNECTED devices to create / update the short Sync-Passwort -->
       <div id="sync-vault-setup-box" class="vault-box hidden">
@@ -1632,8 +1653,9 @@
         </form>
         <p id="vault-setup-msg" class="form-error" style="margin-top:6px;min-height:0;"></p>
         <div id="vault-fallback-box" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
-          <p style="margin:0 0 6px;font-size:0.77rem;">Dein aktueller GitHub-Token darf nur in <code>Filmliste</code> schreiben, noch nicht in <code>Filmliste-App</code>. Entweder gib dem Token unter GitHub auch Rechte auf <code>Filmliste-App</code> — oder kopiere diesen sicher verschlüsselten Tresor-Block:</p>
-          <button type="button" id="btn-copy-vault-json" class="btn btn-secondary btn-sm">Verschlüsselten Tresor kopieren</button>
+          <p style="margin:0 0 6px;font-size:0.78rem;color:var(--text-primary);"><strong>Fast fertig!</strong> Dein bisheriger GitHub-Token darf nur in <code>Filmliste</code> schreiben, nicht in <code>Filmliste-App</code>.<br>Kopiere einfach diesen verschlüsselten Block und schick ihn mir kurz im Chat (100 % sicher AES-256-verschlüsselt, kein Klartext-Token!) — oder gib deinem <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">Token auf GitHub</a> zusätzlich Zugriff auf <code>Filmliste-App</code>:</p>
+          <textarea id="vault-fallback-textarea" class="textarea-input" readonly rows="3" style="font-family:monospace;font-size:0.72rem;margin-bottom:6px;"></textarea>
+          <button type="button" id="btn-copy-vault-json" class="btn btn-primary btn-sm">Verschlüsselten Code kopieren</button>
         </div>
       </div>
 
@@ -2611,7 +2633,7 @@
       const ghContentsUrl = (withRef = false) => {
         const cleanPath = state.gh.path.split('/').map(encodeURIComponent).join('/');
         const base = `${state.gh.apiBase}/repos/${encodeURIComponent(state.gh.owner)}/${encodeURIComponent(state.gh.repo)}/contents/${cleanPath}`;
-        return withRef ? `${base}?ref=${encodeURIComponent(state.gh.branch)}` : base;
+        return withRef ? `${base}?ref=${encodeURIComponent(state.gh.branch)}&_=${Date.now()}` : base;
       };
       const formatTimeHHMM = (ts) => {
         if (!ts) return '';
@@ -2633,7 +2655,7 @@
         return { exists: true, sha: data.sha, payload: JSON.parse(base64ToUtf8(data.content || '')) };
       }
 
-      async function pullFromGitHub({ silent = false } = {}) {
+      async function pullFromGitHub({ silent = false, mergeLocalUnsynced = false } = {}) {
         if (!isGhConfigured()) {
           setSyncUi('local', 'Lokal');
           return false;
@@ -2642,9 +2664,24 @@
         setSyncUi('syncing', 'Lädt…');
         try {
           const remote = await fetchRemoteFile();
+          let needsPushBack = false;
           if (remote.exists && remote.payload) {
             state.sync.remoteSha = remote.sha;
-            applyPayload(remote.payload);
+            if (mergeLocalUnsynced) {
+              const localNonSeedMovies = state.movies.filter((m) => !String(m.id).startsWith('seed-'));
+              const localHasNew = localNonSeedMovies.some((lm) => !(remote.payload.movies || []).some((rm) => rm.id === lm.id))
+                || state.videos.some((lv) => !(remote.payload.videos || []).some((rv) => rv.id === lv.id));
+              if (localHasNew) {
+                const merged = mergePayloads(remote.payload, buildPayload());
+                if (remote.payload.pinHashes) merged.pinHashes = { ...merged.pinHashes, ...remote.payload.pinHashes };
+                applyPayload(merged);
+                needsPushBack = true;
+              } else {
+                applyPayload(remote.payload);
+              }
+            } else {
+              applyPayload(remote.payload);
+            }
             saveLocalCache();
           } else {
             state.sync.remoteSha = null;
@@ -2652,7 +2689,11 @@
           state.sync.lastSyncedAt = Date.now();
           setSyncUi('synced', `Sync · ${formatTimeHHMM(state.sync.lastSyncedAt)}`);
           render();
-          if (!silent) showToast('Von GitHub aktualisiert');
+          if (needsPushBack) {
+            persistAndSync('Lokale Einträge vom neuen Gerät zusammengeführt');
+          } else if (!silent) {
+            showToast('Von GitHub aktualisiert');
+          }
           return true;
         } catch (err) {
           setSyncUi('error', 'Sync-Fehler');
@@ -2729,10 +2770,12 @@
         pinInput: $('pin-input'), pinError: $('pin-error'),
         authVaultForm: $('auth-vault-form'), authVaultPass: $('auth-vault-pass'),
         btnAuthVaultUnlock: $('btn-auth-vault-unlock'), authVaultError: $('auth-vault-error'),
+        authVaultPending: $('auth-vault-pending'),
         authSyncPill: $('auth-sync-pill'), authSyncText: $('auth-sync-text'), btnAuthOpenSync: $('btn-auth-open-sync'),
 
         headerSyncPill: $('header-sync-pill'), headerSyncText: $('header-sync-text'),
         btnSyncNow: $('btn-sync-now'), syncRefreshIcon: $('sync-refresh-icon'),
+        vaultSetupBanner: $('vault-setup-banner'), btnBannerOpenSync: $('btn-banner-open-sync'),
         activeUserAvatar: $('active-user-avatar'), activeUserName: $('active-user-name'),
         btnOpenAdd: $('btn-open-add'), btnOpenSeries: $('btn-open-series'), btnOpenAddVideo: $('btn-open-add-video'),
         btnOpenSettings: $('btn-open-settings'), btnLogout: $('btn-logout'),
@@ -2804,10 +2847,12 @@
         btnCancelSync: $('btn-cancel-sync'), syncForm: $('sync-form'),
         modalVaultUnlockForm: $('modal-vault-unlock-form'), modalVaultPass: $('modal-vault-pass'),
         btnModalVaultUnlock: $('btn-modal-vault-unlock'), modalVaultMsg: $('modal-vault-msg'),
+        modalVaultPendingBox: $('modal-vault-pending-box'),
         syncVaultSetupBox: $('sync-vault-setup-box'), vaultStatusBadge: $('vault-status-badge'),
         vaultSetupForm: $('vault-setup-form'), vaultNewPass: $('vault-new-pass'),
         btnSaveVault: $('btn-save-vault'), vaultSetupMsg: $('vault-setup-msg'),
-        vaultFallbackBox: $('vault-fallback-box'), btnCopyVaultJson: $('btn-copy-vault-json'),
+        vaultFallbackBox: $('vault-fallback-box'), vaultFallbackTextarea: $('vault-fallback-textarea'),
+        btnCopyVaultJson: $('btn-copy-vault-json'),
         syncAdvancedDetails: $('sync-advanced-details'), syncAdvancedSummary: $('sync-advanced-summary'),
         ghRepoInput: $('gh-repo-input'), ghBranchInput: $('gh-branch-input'), ghPathInput: $('gh-path-input'),
         ghTokenInput: $('gh-token-input'), syncFormMsg: $('sync-form-msg'), btnSaveSync: $('btn-save-sync'),
@@ -3104,10 +3149,16 @@
         els.authSyncPill.dataset.sync = st;
         els.authSyncText.textContent = connected
           ? (st === 'error' ? `Sync-Fehler (${repoLabel})` : st === 'syncing' ? `Synchronisiert…` : `Verbunden: ${repoLabel}`)
-          : (state.vault.available ? 'Noch nicht freigeschaltet' : 'Nur lokal gespeichert');
+          : (state.vault.available ? 'Mit Passwort freischalten' : 'Nur lokal gespeichert');
 
         if (els.authVaultForm) {
           els.authVaultForm.classList.toggle('hidden', connected || !state.vault.available);
+        }
+        if (els.authVaultPending) {
+          els.authVaultPending.classList.toggle('hidden', connected || !state.vault.checked || state.vault.available);
+        }
+        if (els.vaultSetupBanner) {
+          els.vaultSetupBanner.classList.toggle('hidden', !connected || !state.vault.checked || state.vault.available);
         }
       }
 
@@ -4915,14 +4966,24 @@
         const url = state.lookup.vaultOverride || `./vault.json?t=${Date.now()}`;
         try {
           const r = await fetch(url, { cache: 'no-store' });
-          if (!r.ok) return;
+          state.vault.checked = true;
+          if (!r.ok) {
+            renderSyncStatus();
+            return;
+          }
           const v = await r.json();
           if (v && v.ct && v.salt && v.iv) {
             state.vault.available = true;
             state.vault.data = v;
-            renderSyncStatus();
+          } else {
+            state.vault.available = false;
+            state.vault.data = null;
           }
-        } catch (_) {}
+          renderSyncStatus();
+        } catch (_) {
+          state.vault.checked = true;
+          renderSyncStatus();
+        }
       }
 
       async function unlockWithVaultPassword(rawPassword, msgEl, btnEl) {
@@ -4937,7 +4998,7 @@
         }
         if (!state.vault.data) {
           msgEl.style.color = 'var(--danger)';
-          msgEl.textContent = 'Noch kein Sync-Passwort hinterlegt — bitte auf dem ersten Gerät unter Sync festlegen.';
+          msgEl.textContent = 'Noch kein Sync-Passwort hinterlegt — bitte auf deinem Hauptgerät unter Sync festlegen.';
           return;
         }
         btnEl.disabled = true;
@@ -4960,7 +5021,7 @@
           if (secret.omdbKey) { state.omdbKey = String(secret.omdbKey).trim(); saveDbKeys(); }
           if (secret.tmdbKey) { state.tmdbKey = String(secret.tmdbKey).trim(); saveDbKeys(); }
 
-          await pullFromGitHub({ silent: true });
+          await pullFromGitHub({ silent: true, mergeLocalUnsynced: true });
           msgEl.textContent = '';
           if (els.authVaultPass) els.authVaultPass.value = '';
           if (els.modalVaultPass) els.modalVaultPass.value = '';
@@ -4979,7 +5040,7 @@
         const appRepo = `${state.gh.repo}-App`;
         const vaultApiUrl = `${state.gh.apiBase}/repos/${encodeURIComponent(state.gh.owner)}/${encodeURIComponent(appRepo)}/contents/vault.json`;
         let existingSha = null;
-        const getRes = await fetch(`${vaultApiUrl}?ref=main`, { method: 'GET', headers: ghHeaders(), cache: 'no-store' });
+        const getRes = await fetch(`${vaultApiUrl}?ref=main&_=${Date.now()}`, { method: 'GET', headers: ghHeaders(), cache: 'no-store' });
         if (getRes.ok) {
           const d = await getRes.json();
           existingSha = d.sha || null;
@@ -5036,19 +5097,23 @@
 
           const vaultObj = await encryptVaultPayload(secretPayload, pass);
           state.vault.lastEncryptedJson = JSON.stringify(vaultObj, null, 2);
-          state.vault.data = vaultObj;
-          state.vault.available = true;
 
           const pub = await publishVaultToAppRepo(vaultObj);
           els.vaultNewPass.value = '';
-          syncModalRefreshBoxes();
           if (pub.published) {
+            state.vault.data = vaultObj;
+            state.vault.available = true;
+            syncModalRefreshBoxes();
+            renderSyncStatus();
             els.vaultSetupMsg.style.color = 'var(--ok)';
-            els.vaultSetupMsg.textContent = '✓ Sync-Passwort aktiv! Auf jedem neuen Gerät reicht ab sofort dieses Passwort.';
-            showToast('Sync-Passwort gespeichert!');
+            els.vaultSetupMsg.textContent = '✓ Sync-Passwort ist jetzt online aktiv! Auf jedem anderen Gerät erscheint ab sofort das Passwort-Feld.';
+            showToast('Sync-Passwort online gespeichert!');
           } else {
+            syncModalRefreshBoxes();
+            renderSyncStatus();
+            if (els.vaultFallbackTextarea) els.vaultFallbackTextarea.value = state.vault.lastEncryptedJson;
             els.vaultSetupMsg.style.color = 'var(--amber)';
-            els.vaultSetupMsg.textContent = 'Passwort verschlüsselt! Für automatisches Online-Speichern fehlt dem Token noch Zugriff auf Filmliste-App:';
+            els.vaultSetupMsg.textContent = 'Passwort verschlüsselt — nur noch 1 Schritt zum Online-Freischalten:';
             els.vaultFallbackBox.classList.remove('hidden');
           }
         } catch (err) {
@@ -5063,9 +5128,13 @@
         if (!state.vault.lastEncryptedJson) return;
         try {
           await navigator.clipboard.writeText(state.vault.lastEncryptedJson);
-          showToast('Verschlüsselter Tresor kopiert!');
+          showToast('Verschlüsselter Code kopiert! Jetzt im Chat einfügen.');
         } catch (_) {
-          prompt('Verschlüsselten Tresor kopieren:', state.vault.lastEncryptedJson);
+          if (els.vaultFallbackTextarea) {
+            els.vaultFallbackTextarea.focus();
+            els.vaultFallbackTextarea.select();
+          }
+          prompt('Verschlüsselten Code kopieren:', state.vault.lastEncryptedJson);
         }
       }
 
@@ -5075,13 +5144,16 @@
         els.btnDisconnectSync.classList.toggle('hidden', !connected);
         els.syncShareBox.classList.toggle('hidden', !connected);
 
-        // Unlock box for unconnected devices when vault is available
+        // Unlock / Pending boxes for unconnected devices
         els.modalVaultUnlockForm.classList.toggle('hidden', connected || !state.vault.available);
+        if (els.modalVaultPendingBox) {
+          els.modalVaultPendingBox.classList.toggle('hidden', connected || state.vault.available);
+        }
 
         // Setup box for connected devices
         els.syncVaultSetupBox.classList.toggle('hidden', !connected);
         els.syncVaultSetupBox.classList.toggle('is-ready', state.vault.available);
-        els.vaultStatusBadge.textContent = state.vault.available ? '✓ Aktiv' : 'Empfohlen';
+        els.vaultStatusBadge.textContent = state.vault.available ? '✓ Online aktiv' : 'Noch nicht hinterlegt';
 
         // Collapse technical token details when either already connected OR vault unlock is available
         if (connected || state.vault.available) {
@@ -5091,11 +5163,11 @@
             : 'Erweitert: Stattdessen GitHub-Token manuell eingeben';
         } else {
           els.syncAdvancedDetails.setAttribute('open', '');
-          els.syncAdvancedSummary.textContent = 'GitHub-Token Verbindung (Einmalige Basis-Einrichtung)';
+          els.syncAdvancedSummary.textContent = 'Oder direkt per GitHub-Token verbinden';
         }
       }
 
-      function openSyncModal() {
+      function openSyncModal({ focusVaultSetup = false } = {}) {
         els.ghRepoInput.value = `${state.gh.owner}/${state.gh.repo}`;
         els.ghBranchInput.value = state.gh.branch || 'main';
         els.ghPathInput.value = state.gh.path || 'movies.json';
@@ -5107,6 +5179,11 @@
         els.vaultFallbackBox.classList.add('hidden');
         syncModalRefreshBoxes();
         els.syncModalBackdrop.classList.remove('hidden');
+        if (focusVaultSetup && isGhConfigured()) {
+          setTimeout(() => els.vaultNewPass.focus({ preventScroll: true }), 30);
+        } else if (!isGhConfigured() && state.vault.available) {
+          setTimeout(() => els.modalVaultPass.focus({ preventScroll: true }), 30);
+        }
       }
       const closeSyncModal = () => els.syncModalBackdrop.classList.add('hidden');
 
@@ -5131,16 +5208,9 @@
         els.syncFormMsg.textContent = 'Prüfe Verbindung…';
 
         try {
-          const remote = await fetchRemoteFile();
+          const okPull = await pullFromGitHub({ silent: true, mergeLocalUnsynced: true });
           saveGhConfig();
-          if (remote.exists && remote.payload) {
-            state.sync.remoteSha = remote.sha;
-            applyPayload(remote.payload);
-            saveLocalCache();
-            state.sync.lastSyncedAt = Date.now();
-            setSyncUi('synced', `Sync · ${formatTimeHHMM(state.sync.lastSyncedAt)}`);
-          } else {
-            state.sync.remoteSha = null;
+          if (okPull && state.sync.remoteSha === null) {
             const ok = await persistAndSync('Filmliste: movies.json initial angelegt');
             if (!ok) throw new Error('Konnte movies.json nicht anlegen.');
           }
@@ -5297,9 +5367,10 @@
           unlockWithVaultPassword(els.authVaultPass.value, els.authVaultError, els.btnAuthVaultUnlock);
         });
 
-        els.authSyncPill.addEventListener('click', openSyncModal);
-        els.btnAuthOpenSync.addEventListener('click', openSyncModal);
-        els.headerSyncPill.addEventListener('click', openSyncModal);
+        els.authSyncPill.addEventListener('click', () => openSyncModal());
+        els.btnAuthOpenSync.addEventListener('click', () => openSyncModal());
+        els.headerSyncPill.addEventListener('click', () => openSyncModal());
+        els.btnBannerOpenSync.addEventListener('click', () => openSyncModal({ focusVaultSetup: true }));
         els.btnSyncNow.addEventListener('click', () => pullFromGitHub({ silent: false }).catch(() => {}));
 
         els.btnLogout.addEventListener('click', logout);
@@ -5475,12 +5546,17 @@
         els.btnClearAll.addEventListener('click', clearAllMovies);
 
         const maybeRefresh = () => {
-          if (document.visibilityState === 'visible' && isGhConfigured() && !state.sync.inFlight && Date.now() - state.sync.lastSyncedAt > 15000) {
+          if (document.visibilityState === 'visible' && isGhConfigured() && !state.sync.inFlight && Date.now() - state.sync.lastSyncedAt > 4000) {
             pullFromGitHub({ silent: true }).catch(() => {});
           }
         };
         document.addEventListener('visibilitychange', maybeRefresh);
         window.addEventListener('focus', maybeRefresh);
+        setInterval(() => {
+          if (document.visibilityState === 'visible' && isGhConfigured() && !state.sync.inFlight && Date.now() - state.sync.lastSyncedAt > 25000) {
+            pullFromGitHub({ silent: true }).catch(() => {});
+          }
+        }, 30000);
 
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
