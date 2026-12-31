@@ -1640,13 +1640,17 @@
         <p style="margin-bottom:0;">Öffne die App einmal kurz auf deinem <strong>bereits verbundenen Hauptgerät</strong> (wo deine Filme schon drin sind) → klicke dort oben auf <strong>„Sync-Passwort festlegen“</strong>. Danach kannst du dich hier sofort mit eurem Passwort anmelden!</p>
       </div>
 
-      <!-- 2) Shown on CONNECTED devices to create / update the short Sync-Passwort -->
+      <!-- 2) Shown on HEALTHY CONNECTED devices to create / update the short Sync-Passwort -->
       <div id="sync-vault-setup-box" class="vault-box hidden">
         <div class="vault-box-title">
           <span>Sync-Passwort für alle Geräte</span>
           <span id="vault-status-badge" class="lookup-source"></span>
         </div>
-        <p>Lege einmal ein kurzes, eigenes Passwort fest. Auf neuen Geräten (Handy, Laptop, Tablet, TV) gebt ihr dann <strong>nur dieses Passwort</strong> statt des langen GitHub-Tokens ein:</p>
+        <p id="vault-setup-desc">Lege einmal ein kurzes, eigenes Passwort fest. Auf neuen Geräten (Handy, Laptop, Tablet, TV) gebt ihr dann <strong>nur dieses Passwort</strong> statt des langen GitHub-Tokens ein:</p>
+        <div id="vault-active-row" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.81rem;color:var(--ok);font-weight:500;">✓ Dieses Gerät ist verbunden &amp; euer Sync-Passwort ist aktiv.</span>
+          <button type="button" id="btn-toggle-vault-change" class="btn btn-secondary btn-sm">Sync-Passwort ändern</button>
+        </div>
         <form id="vault-setup-form" class="vault-row" novalidate>
           <input id="vault-new-pass" class="text-input" type="password" autocomplete="new-password" minlength="4" placeholder="Eigenes Sync-Passwort wählen (mind. 4 Zeichen)…" aria-label="Neues Sync-Passwort" />
           <button type="submit" id="btn-save-vault" class="btn btn-primary btn-sm">Passwort speichern</button>
@@ -2278,7 +2282,7 @@
           sourceExternalId: ''
         },
         lookup: { results: [], loading: false, seq: 0, wikidataOverride: '', ytOembedOverride: '', vaultOverride: '' },
-        vault: { available: false, data: null, lastEncryptedJson: '' },
+        vault: { available: false, data: null, lastEncryptedJson: '', editingPassword: false },
         omdbKey: '',
         tmdbKey: '',
         gh: { ...DEFAULT_GH, token: '' },
@@ -2849,6 +2853,8 @@
         btnModalVaultUnlock: $('btn-modal-vault-unlock'), modalVaultMsg: $('modal-vault-msg'),
         modalVaultPendingBox: $('modal-vault-pending-box'),
         syncVaultSetupBox: $('sync-vault-setup-box'), vaultStatusBadge: $('vault-status-badge'),
+        vaultSetupDesc: $('vault-setup-desc'), vaultActiveRow: $('vault-active-row'),
+        btnToggleVaultChange: $('btn-toggle-vault-change'),
         vaultSetupForm: $('vault-setup-form'), vaultNewPass: $('vault-new-pass'),
         btnSaveVault: $('btn-save-vault'), vaultSetupMsg: $('vault-setup-msg'),
         vaultFallbackBox: $('vault-fallback-box'), vaultFallbackTextarea: $('vault-fallback-textarea'),
@@ -3140,6 +3146,8 @@
       function renderSyncStatus() {
         const st = state.sync.status;
         const connected = isGhConfigured();
+        const hasBrokenToken = connected && st === 'error';
+        const needsVaultUnlock = (!connected || hasBrokenToken) && state.vault.available;
         const repoLabel = `${state.gh.owner}/${state.gh.repo}`;
         els.headerSyncPill.dataset.sync = st;
         els.headerSyncText.textContent = state.sync.message;
@@ -3148,17 +3156,22 @@
 
         els.authSyncPill.dataset.sync = st;
         els.authSyncText.textContent = connected
-          ? (st === 'error' ? `Sync-Fehler (${repoLabel})` : st === 'syncing' ? `Synchronisiert…` : `Verbunden: ${repoLabel}`)
+          ? (st === 'error'
+              ? (state.vault.available ? 'Token abgelaufen — mit Passwort verbinden' : `Sync-Fehler (${repoLabel})`)
+              : st === 'syncing' ? 'Synchronisiert…' : `Verbunden: ${repoLabel}`)
           : (state.vault.available ? 'Mit Passwort freischalten' : 'Nur lokal gespeichert');
 
         if (els.authVaultForm) {
-          els.authVaultForm.classList.toggle('hidden', connected || !state.vault.available);
+          els.authVaultForm.classList.toggle('hidden', !needsVaultUnlock);
         }
         if (els.authVaultPending) {
           els.authVaultPending.classList.toggle('hidden', connected || !state.vault.checked || state.vault.available);
         }
         if (els.vaultSetupBanner) {
-          els.vaultSetupBanner.classList.toggle('hidden', !connected || !state.vault.checked || state.vault.available);
+          els.vaultSetupBanner.classList.toggle('hidden', !connected || hasBrokenToken || !state.vault.checked || state.vault.available);
+        }
+        if (els.syncModalBackdrop && !els.syncModalBackdrop.classList.contains('hidden')) {
+          syncModalRefreshBoxes();
         }
       }
 
@@ -4993,17 +5006,23 @@
           msgEl.textContent = 'Bitte Sync-Passwort eingeben.';
           return;
         }
-        if (!state.vault.available || !state.vault.data) {
-          await loadRemoteVault();
-        }
+        btnEl.disabled = true;
+        msgEl.style.color = 'var(--text-secondary)';
+        msgEl.textContent = 'Lädt Tresor & verbindet…';
+        await loadRemoteVault();
         if (!state.vault.data) {
+          btnEl.disabled = false;
           msgEl.style.color = 'var(--danger)';
           msgEl.textContent = 'Noch kein Sync-Passwort hinterlegt — bitte auf deinem Hauptgerät unter Sync festlegen.';
           return;
         }
-        btnEl.disabled = true;
-        msgEl.style.color = 'var(--text-secondary)';
-        msgEl.textContent = 'Entschlüsselt & verbindet…';
+
+        const prevGh = { ...state.gh };
+        const prevOmdb = state.omdbKey;
+        const prevTmdb = state.tmdbKey;
+        const prevSyncStatus = state.sync.status;
+        const prevSyncMsg = state.sync.message;
+
         try {
           const secret = await decryptVaultPayload(state.vault.data, password);
           if (!secret || !secret.token || !secret.owner || !secret.repo) {
@@ -5017,11 +5036,13 @@
             token: String(secret.token).trim(),
             apiBase: String(secret.apiBase || state.gh.apiBase || DEFAULT_GH.apiBase).replace(/\/+$/, '')
           };
-          saveGhConfig();
-          if (secret.omdbKey) { state.omdbKey = String(secret.omdbKey).trim(); saveDbKeys(); }
-          if (secret.tmdbKey) { state.tmdbKey = String(secret.tmdbKey).trim(); saveDbKeys(); }
+          if (secret.omdbKey) state.omdbKey = String(secret.omdbKey).trim();
+          if (secret.tmdbKey) state.tmdbKey = String(secret.tmdbKey).trim();
 
           await pullFromGitHub({ silent: true, mergeLocalUnsynced: true });
+          saveGhConfig();
+          if (secret.omdbKey || secret.tmdbKey) saveDbKeys();
+
           msgEl.textContent = '';
           if (els.authVaultPass) els.authVaultPass.value = '';
           if (els.modalVaultPass) els.modalVaultPass.value = '';
@@ -5029,6 +5050,11 @@
           render();
           showToast('Gerät verbunden! Alle Filme geladen.');
         } catch (err) {
+          state.gh = prevGh;
+          state.omdbKey = prevOmdb;
+          state.tmdbKey = prevTmdb;
+          saveGhConfig();
+          setSyncUi(isGhConfigured() ? prevSyncStatus : 'local', isGhConfigured() ? prevSyncMsg : 'Lokal');
           msgEl.style.color = 'var(--danger)';
           msgEl.textContent = err.message || 'Falsches Sync-Passwort.';
         } finally {
@@ -5081,9 +5107,17 @@
         els.btnSaveVault.disabled = true;
         els.vaultFallbackBox.classList.add('hidden');
         els.vaultSetupMsg.style.color = 'var(--text-secondary)';
-        els.vaultSetupMsg.textContent = 'Verschlüsselt Token (AES-256) & speichert…';
+        els.vaultSetupMsg.textContent = 'Prüft GitHub-Token & verschlüsselt (AES-256)…';
 
         try {
+          // Verify this device's token actually works before encrypting it into a shared vault
+          try {
+            await fetchRemoteFile();
+          } catch (_) {
+            setSyncUi('error', 'Sync-Fehler');
+            throw new Error('Der GitHub-Token auf diesem Gerät ist abgelaufen! Bitte oben mit eurem Sync-Passwort verbinden (oder auf deinem Hauptgerät speichern).');
+          }
+
           const secretPayload = {
             owner: state.gh.owner,
             repo: state.gh.repo,
@@ -5103,6 +5137,7 @@
           if (pub.published) {
             state.vault.data = vaultObj;
             state.vault.available = true;
+            state.vault.editingPassword = false;
             syncModalRefreshBoxes();
             renderSyncStatus();
             els.vaultSetupMsg.style.color = 'var(--ok)';
@@ -5117,6 +5152,10 @@
             els.vaultFallbackBox.classList.remove('hidden');
           }
         } catch (err) {
+          if (state.sync.status === 'error' && state.vault.available) {
+            els.modalVaultMsg.style.color = 'var(--danger)';
+            els.modalVaultMsg.textContent = err.message;
+          }
           els.vaultSetupMsg.style.color = 'var(--danger)';
           els.vaultSetupMsg.textContent = err.message || 'Fehler beim Speichern des Sync-Passworts.';
         } finally {
@@ -5141,24 +5180,32 @@
       // ================= SYNC & OPTIONS MODALS =================
       function syncModalRefreshBoxes() {
         const connected = isGhConfigured();
-        els.btnDisconnectSync.classList.toggle('hidden', !connected);
-        els.syncShareBox.classList.toggle('hidden', !connected);
+        const hasBrokenToken = connected && state.sync.status === 'error';
+        const showUnlock = (!connected || hasBrokenToken) && state.vault.available;
 
-        // Unlock / Pending boxes for unconnected devices
-        els.modalVaultUnlockForm.classList.toggle('hidden', connected || !state.vault.available);
+        els.btnDisconnectSync.classList.toggle('hidden', !connected);
+        els.syncShareBox.classList.toggle('hidden', !connected || hasBrokenToken);
+
+        // Unlock / Pending boxes for unconnected (or expired-token) devices
+        els.modalVaultUnlockForm.classList.toggle('hidden', !showUnlock);
         if (els.modalVaultPendingBox) {
           els.modalVaultPendingBox.classList.toggle('hidden', connected || state.vault.available);
         }
 
-        // Setup box for connected devices
-        els.syncVaultSetupBox.classList.toggle('hidden', !connected);
+        // Setup box ONLY for healthy connected devices
+        els.syncVaultSetupBox.classList.toggle('hidden', !connected || hasBrokenToken);
         els.syncVaultSetupBox.classList.toggle('is-ready', state.vault.available);
         els.vaultStatusBadge.textContent = state.vault.available ? '✓ Online aktiv' : 'Noch nicht hinterlegt';
 
+        const collapseSetupForm = state.vault.available && !state.vault.editingPassword;
+        if (els.vaultActiveRow) els.vaultActiveRow.classList.toggle('hidden', !collapseSetupForm);
+        if (els.vaultSetupDesc) els.vaultSetupDesc.classList.toggle('hidden', collapseSetupForm);
+        els.vaultSetupForm.classList.toggle('hidden', collapseSetupForm);
+
         // Collapse technical token details when either already connected OR vault unlock is available
-        if (connected || state.vault.available) {
+        if ((connected && !hasBrokenToken) || state.vault.available) {
           els.syncAdvancedDetails.removeAttribute('open');
-          els.syncAdvancedSummary.textContent = connected
+          els.syncAdvancedSummary.textContent = (connected && !hasBrokenToken)
             ? `Erweitert: GitHub-Token Verbindung (${state.gh.owner}/${state.gh.repo})`
             : 'Erweitert: Stattdessen GitHub-Token manuell eingeben';
         } else {
@@ -5168,6 +5215,7 @@
       }
 
       function openSyncModal({ focusVaultSetup = false } = {}) {
+        state.vault.editingPassword = Boolean(focusVaultSetup);
         els.ghRepoInput.value = `${state.gh.owner}/${state.gh.repo}`;
         els.ghBranchInput.value = state.gh.branch || 'main';
         els.ghPathInput.value = state.gh.path || 'movies.json';
@@ -5179,9 +5227,10 @@
         els.vaultFallbackBox.classList.add('hidden');
         syncModalRefreshBoxes();
         els.syncModalBackdrop.classList.remove('hidden');
-        if (focusVaultSetup && isGhConfigured()) {
+        const hasBrokenToken = isGhConfigured() && state.sync.status === 'error';
+        if (focusVaultSetup && isGhConfigured() && !hasBrokenToken) {
           setTimeout(() => els.vaultNewPass.focus({ preventScroll: true }), 30);
-        } else if (!isGhConfigured() && state.vault.available) {
+        } else if ((!isGhConfigured() || hasBrokenToken) && state.vault.available) {
           setTimeout(() => els.modalVaultPass.focus({ preventScroll: true }), 30);
         }
       }
@@ -5532,6 +5581,13 @@
           unlockWithVaultPassword(els.modalVaultPass.value, els.modalVaultMsg, els.btnModalVaultUnlock);
         });
         els.vaultSetupForm.addEventListener('submit', handleVaultSetupSubmit);
+        if (els.btnToggleVaultChange) {
+          els.btnToggleVaultChange.addEventListener('click', () => {
+            state.vault.editingPassword = true;
+            syncModalRefreshBoxes();
+            setTimeout(() => els.vaultNewPass.focus({ preventScroll: true }), 20);
+          });
+        }
         els.btnCopyVaultJson.addEventListener('click', copyEncryptedVaultJson);
         els.syncForm.addEventListener('submit', handleSyncFormSubmit);
         els.btnDisconnectSync.addEventListener('click', disconnectSync);
